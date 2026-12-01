@@ -31,6 +31,8 @@ Set `RPM = 600` to schedule a new middle shot about every **100 ms** once the in
 Connect `Out Left` and `Out Right` to the stereo Source. Use `On Finished` for the completion of the released sound. Test rapidly stopping and restarting, then try `RPM = 0` to hear the original completion-driven middle loop.
 >>>
 
+![Setup Start Loop End — AudioPhysx](../../static/images/graphs/setup-start-loop-end.png)
+
 Toggle `Immediate Release` while holding and releasing the action. With it enabled, currently active waves fade quickly and the end begins promptly. With it disabled, active recordings finish before the ending starts. `On Finished` is intended to signal completion of the released sequence, not to fire after each middle shot.
 
 `RPM = 0` preserves sequential middle playback. A positive value is bounded by the implementation's supported range of 60–2400 RPM. This controls the start intervals, **not** the source playback speed. The code maintains a maximum of twelve middle voices; when every voice is occupied, a new scheduled shot is skipped instead of abruptly cutting another. `Immediate Release` changes release semantics but does not make existing recordings disappear retroactively unless the fade path is selected.

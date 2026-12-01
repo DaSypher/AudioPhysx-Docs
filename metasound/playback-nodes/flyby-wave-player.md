@@ -31,6 +31,8 @@ Connect the Source `On Play` to `Play`, wire `Out Left` and `Out Right` to the S
 Audition one close and one distant set of parameters, then test `Shock = 0` and `Shock = 1`. Once the local graph works, expose the exact `AP.Flyby.*` inputs and follow the separate Blueprint path walkthrough.
 >>>
 
+![Setup Flyby Wave Player — AudioPhysx](../../static/images/graphs/setup-flyby-wave-player.png)
+
 First audition with manually supplied values, then call `AP: Play Projectile Flyby` from gameplay using a path start, path end, speed in metres per second and audible radius in metres. The Boolean acceptance result tells you whether the event was scheduled, not necessarily whether audio has reached the listener yet.
 
 `Shock` is an explicit 0/1-style request for the crack layer; it is not a generic measure of volume. `Distance (m)` is measured in **metres** even though Unreal world locations are commonly centimetres. `Intensity` is a normalized strength control. The player exposes `On Rejected` for unavailable content and `On Finished` for natural completion; `Stop` cancels immediately without the normal finish event.

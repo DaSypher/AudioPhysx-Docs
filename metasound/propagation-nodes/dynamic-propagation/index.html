@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/dynamic-propagation/">
     <meta property="og:title" content="AP: Dynamic Propagation">
     <meta property="og:description" content="Model changing sound travel time from a moving source, with bounded pitch-like effects and protection against sudden position jumps.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-dynamic-propagation.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Dynamic Propagation">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/dynamic-propagation/">
     <meta name="twitter:title" content="AP: Dynamic Propagation">
     <meta name="twitter:description" content="Model changing sound travel time from a moving source, with bounded pitch-like effects and protection against sudden position jumps.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-dynamic-propagation.png">
+    <meta name="twitter:image:alt" content="AP: Dynamic Propagation">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/dynamic-propagation.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Move the source toward and away from the listener, then jump it suddenly. Monitor <code translate="no" v-pre>Doppler Ratio</code> only for diagnosis or separate use; do not apply the same pitch effect a second time without a deliberate design reason.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-dynamic-propagation.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-dynamic-propagation.png" alt="Setup Dynamic Propagation — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1080" height="531" />
+    <figcaption class="caption">Setup Dynamic Propagation — AudioPhysx</figcaption>
+</figure>
 <p>Monitor the <code translate="no" v-pre>Doppler Ratio</code> diagnostic output when debugging unusual pitch movement. Because Dynamic Propagation already creates a Doppler-like result through its changing delay, that diagnostic ratio should not be applied again to the same sound as an additional pitch shift unless the exaggeration is deliberate.</p>
 <p><code translate="no" v-pre>Max Doppler (%)</code> bounds the audible shift, <code translate="no" v-pre>Jump Threshold (cm)</code> sets the displacement considered a discontinuity, and <code translate="no" v-pre>Jump Crossfade (ms)</code> reduces abrupt changes around those discontinuities. <code translate="no" v-pre>Smoothing (ms)</code> responds to ordinary small movements. <code translate="no" v-pre>Max Delay (s)</code> is fixed when the operator is created; very large values or many active sources increase allocated memory.</p>
 <p><strong>Practical limitations.</strong> This is an approximation. It is not a complete geometrical propagation engine, does not add source directivity by itself and does not replace Unreal spatialization. Avoid feeding a position that flips unpredictably between unrelated reference points; the node cannot manufacture physically continuous motion from inconsistent game data. Check whether Unreal&#x27;s own Doppler setting is active before layering effects.</p>

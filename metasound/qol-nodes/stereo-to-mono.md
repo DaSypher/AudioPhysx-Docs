@@ -31,6 +31,8 @@ Route the converter `Out Mono` to the Mono Source audio output. The converter fo
 Audition a true stereo recording through both a stereo Source and the downmixed Mono Source. Listen for narrowed spatial width and possible cancellation of opposing-polarity content, then judge which format best suits your 3D sound.
 >>>
 
+![Setup Stereo To Mono — AudioPhysx](../../static/images/graphs/setup-stereo-to-mono.png)
+
 Start by testing a dual-mono signal, then a recording with different left/right content. Compare the folded-down result with the original stereo mix. If a strong instrument or effect disappears in mono, inspect phase relationships in the recording or layered chain before treating the converter as the cause.
 
 There are only three audio pins: two inputs and one output. The node does not generate a trigger, does not select recordings and does not normalize loudness dynamically. Averaging is a conventional, conservative fold-down but not a universal perceptual mix algorithm. Material that is opposite in polarity between channels can cancel substantially or completely when summed.

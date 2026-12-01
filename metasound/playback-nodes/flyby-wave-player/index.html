@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/flyby-wave-player/">
     <meta property="og:title" content="AP: Flyby Wave Player">
     <meta property="og:description" content="Turn a near-miss calculation into an audible projectile whizz, with an optional ballistic-crack layer.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-flyby-wave-player.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Flyby Wave Player">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/flyby-wave-player/">
     <meta name="twitter:title" content="AP: Flyby Wave Player">
     <meta name="twitter:description" content="Turn a near-miss calculation into an audible projectile whizz, with an optional ballistic-crack layer.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-flyby-wave-player.png">
+    <meta name="twitter:image:alt" content="AP: Flyby Wave Player">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/flyby-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Audition one close and one distant set of parameters, then test <code translate="no" v-pre>Shock = 0</code> and <code translate="no" v-pre>Shock = 1</code>. Once the local graph works, expose the exact <code translate="no" v-pre>AP.Flyby.*</code> inputs and follow the separate Blueprint path walkthrough.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-flyby-wave-player.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-flyby-wave-player.png" alt="Setup Flyby Wave Player — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="967" height="413" />
+    <figcaption class="caption">Setup Flyby Wave Player — AudioPhysx</figcaption>
+</figure>
 <p>First audition with manually supplied values, then call <code translate="no" v-pre>AP: Play Projectile Flyby</code> from gameplay using a path start, path end, speed in metres per second and audible radius in metres. The Boolean acceptance result tells you whether the event was scheduled, not necessarily whether audio has reached the listener yet.</p>
 <p><code translate="no" v-pre>Shock</code> is an explicit 0/1-style request for the crack layer; it is not a generic measure of volume. <code translate="no" v-pre>Distance (m)</code> is measured in <strong>metres</strong> even though Unreal world locations are commonly centimetres. <code translate="no" v-pre>Intensity</code> is a normalized strength control. The player exposes <code translate="no" v-pre>On Rejected</code> for unavailable content and <code translate="no" v-pre>On Finished</code> for natural completion; <code translate="no" v-pre>Stop</code> cancels immediately without the normal finish event.</p>
 <p><strong>Practical limitations.</strong> The current system uses simplified constant-speed path and acoustic timing. It should not be marketed as an exact ballistic shock-wave simulation or as a continuous physically traced sound source. Always test duplicate suppression on moving projectiles, sensible near-miss thresholds and the audio Source&#x27;s spatialization policy with the final packaged build.</p>

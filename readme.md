@@ -24,6 +24,8 @@ The plugin is designed around an important distinction: the game provides **what
 
 **Stereo is now a first-class signal path.** The playback and stereo DSP nodes provide `Out Left` and `Out Right`, preserving genuine channel differences. If the final sound should become a mono point-source emitter, `AP: Stereo to Mono` performs an explicit fold-down. The format decision belongs to the sound designer rather than being forced by every intermediate node. [Read the stereo guide](getting-started/stereo-routing.md).
 
+![Graph Stereo Overview — AudioPhysx](static/images/graphs/graph-stereo-overview.png)
+
 ## How to get a convincing result
 
 Start with good source recordings and one clear goal. Choose a player that solves the required event timing, then add only processing that supplies a distinct audible benefit. A distance-based selection, a Doppler effect and a wall-transmission filter are three different tools; none automatically fixes an inaccurate listener position or a poorly edited Wave Asset. AudioPhysx aims to make these decisions approachable without pretending that every source must use every processor.

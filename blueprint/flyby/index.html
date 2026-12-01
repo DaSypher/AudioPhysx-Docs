@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/blueprint/flyby/">
     <meta property="og:title" content="Projectile flybys from a path segment">
     <meta property="og:description" content="A flyby should occur because a projectile passes close to the listener, not simply because a weapon is fired. AudioPhysx takes a segment of the projectile's path and its travel speed, then estimates the closest approach to the listener.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/graph-flyby-metasound.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Projectile flybys from a path segment">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/blueprint/flyby/">
     <meta name="twitter:title" content="Projectile flybys from a path segment">
     <meta name="twitter:description" content="A flyby should occur because a projectile passes close to the listener, not simply because a weapon is fired. AudioPhysx takes a segment of the projectile's path and its travel speed, then estimates the closest approach to the listener.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/graph-flyby-metasound.png">
+    <meta name="twitter:image:alt" content="Projectile flybys from a path segment">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/blueprint/flyby.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -140,7 +146,10 @@
 <p>The Blueprint API provides <strong>AP: Calculate Flyby</strong>, which reports the closest point, distance, speed, intensity, arrival time and audible/shock flags. <strong>AP: Play Projectile Flyby</strong> adds the scheduling step. Its Boolean return indicates the request was accepted for scheduling, <strong>not</strong> that the sound has finished playing.</p>
 <h2 id="build-the-flyby-sound">Build the flyby sound</h2>
 <p>Create a <strong>Stereo MetaSound Source</strong> and add <a href="../../metasound/playback-nodes/flyby-wave-player/">AP: Flyby Wave Player</a>. In <strong>Whizz Waves</strong>, add several recordings of a projectile passing nearby. <strong>Crack Waves</strong> is optional and supplies the separate sharp layer when the world-side result requests a shock effect. Connect the node&#x27;s <strong>Out Left</strong> and <strong>Out Right</strong> to the corresponding Source outputs.</p>
-<!-- IMAGE SLOT: site/static/images/graphs/graph-flyby-metasound.png -->
+<figure class="content-center">
+    <img src="../../static/images/graphs/graph-flyby-metasound.png" alt="Graph Flyby Metasound — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="955" height="436" />
+    <figcaption class="caption">Graph Flyby Metasound — AudioPhysx</figcaption>
+</figure>
 <p>Before testing the Blueprint, expose five Float inputs on the MetaSound Source. They carry the calculated distance, speed, intensity, speed of sound and shock state. The world subsystem sets these controls before the sound starts, so their names must match exactly. You can find the full spelling in the expandable reference below rather than memorizing a long list while building the graph.</p>
 <doc-panel id="exact-metasound-parameter-names" collapsed>
     <template #title>Exact MetaSound parameter names</template>
@@ -156,7 +165,10 @@
 <h2 id="connect-it-to-your-weapon">Connect it to your weapon</h2>
 <p>For a hitscan shot, use the muzzle or trace start as <strong>PathStart</strong> and the impact point or maximum trace end as <strong>PathEnd</strong>. Pass the MetaSound Source as <strong>FlybyMetaSound</strong>. Projectile speed is measured in <strong>metres per second</strong>, the audible radius is measured in <strong>metres</strong>, and the path positions are Unreal world locations (normally centimetres). A fresh hitscan event usually has a path age of zero.</p>
 <p>Call <strong>AP: Play Projectile Flyby</strong> once for that shot. First test a path that passes close beside the listener, then move the line outside your audible radius and confirm the helper no longer accepts it. Once the geometry behaves as expected, fine-tune the wave selection, level and spatialization.</p>
-<!-- IMAGE SLOT: site/static/images/blueprint/bp-flyby-hitscan.png -->
+<figure class="content-center">
+    <img src="../../static/images/blueprint/bp-flyby-hitscan.png" alt="Bp Flyby Hitscan — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1044" height="465" />
+    <figcaption class="caption">Bp Flyby Hitscan — AudioPhysx</figcaption>
+</figure>
 <p>For physical projectiles, send actual successive movement segments instead of one imagined future path. If supplied, <strong>ProjectileInstance</strong> should identify the individual projectile rather than the weapon that fires it. This allows repeated segments of the same bullet to be handled without making unrelated bullets look identical to the scheduler. <strong>PathAgeSeconds</strong> describes how old the supplied segment is and affects the timing estimate.</p>
 <p>The model is intentionally a believable game-audio approximation rather than a full aerodynamic solver. Test fast passes, different listener positions and repeated segments in a packaged game. If you need a single spatialized point source instead of stereo playback, use <a href="../../metasound/qol-nodes/stereo-to-mono/">Stereo to Mono</a> at the end of your stereo processing chain.</p>
 

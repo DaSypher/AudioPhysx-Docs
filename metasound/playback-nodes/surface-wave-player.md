@@ -31,6 +31,8 @@ Supply `Hit Surface Type` from a game trace or a known test integer, then trigge
 Test two configured surface types and an unmatched type. After changing the project route list, inspect existing saved graphs for changed pins before resaving them.
 >>>
 
+![Setup Surface Wave Player — AudioPhysx](../../static/images/graphs/setup-surface-wave-player.png)
+
 Test three cases separately: one surface with an exact route, another configured route, and an intentionally unmapped surface. You should be able to tell which pool is selected without changing the gameplay event timing.
 
 `Max Voices` controls the maximum number of overlapping recordings. `No Immediate Repeat` is useful with several takes per surface, but cannot guarantee variation with only one valid recording. `Default Volume` balances the fallback pool; route-specific volume controls balance authored surfaces. The player's `On Finished` output reflects natural completion of the last playing voice.

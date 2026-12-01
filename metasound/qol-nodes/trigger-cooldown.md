@@ -31,6 +31,8 @@ Wire `On Passed` to the Wave Player `Play`. Connect the player `Out Left`/`Out R
 Send several quick triggers and verify some are rejected during the cooldown. Trigger `Reset` to clear the cooldown, then test again. The cooldown filters events; it does not modify the waveform.
 >>>
 
+![Setup Trigger Cooldown — AudioPhysx](../../static/images/graphs/setup-trigger-cooldown.png)
+
 Compare a high-frequency burst with and without the cooldown. The accepted events should remain properly timed; they are not queued to play later after the cooldown has passed.
 
 `Cooldown (ms)` sets the minimum interval between accepted triggers, with zero intended to pass all events. `Remaining (ms)` reports the remaining cooldown at the end of an audio block. `Reset` clears the cooldown state and affects subsequent admission decisions. None of these outputs should be wired to an audio buffer pin: they are control/event signals.

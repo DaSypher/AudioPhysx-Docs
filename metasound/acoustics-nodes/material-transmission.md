@@ -31,6 +31,8 @@ Set `Low Loss (dB)` and `High Loss (dB)` so the blocked sound loses more high fr
 Toggle `Obstructed` while changing `Leakage (%)` and `Smoothing (ms)`. Only after this works should you drive it from the acoustic world. Check you are not simultaneously applying a second full-strength occlusion filter.
 >>>
 
+![Setup Material Transmission — AudioPhysx](../../static/images/graphs/setup-material-transmission.png)
+
 If the result is too abrupt when a door opens or closes, increase `Smoothing (ms)` until the change is audible but not clicky. Keep the final Source output stereo when preserving the recording's width is important; downmix only as part of an intentional spatialization strategy.
 
 `Thickness (cm)` describes the authored obstacle thickness. `Reference Thickness (cm)` tells the model what thickness corresponds to the supplied loss values. `Crossover (Hz)` is the approximate division between the lower- and higher-frequency treatment. `Leakage (%)` blends some unobstructed audio back into the filtered signal; large values can undermine the impression of a solid barrier. `Smoothing (ms)` controls how quickly the attenuation changes rather than how long a sound travels.

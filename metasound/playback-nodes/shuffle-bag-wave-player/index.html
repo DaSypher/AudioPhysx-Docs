@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/shuffle-bag-wave-player/">
     <meta property="og:title" content="AP: Shuffle-Bag Wave Player">
     <meta property="og:description" content="Variation selection that deliberately uses a bag of eligible recordings instead of always making an unrestricted random choice.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-shuffle-bag-wave-player.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Shuffle-Bag Wave Player">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/shuffle-bag-wave-player/">
     <meta name="twitter:title" content="AP: Shuffle-Bag Wave Player">
     <meta name="twitter:description" content="Variation selection that deliberately uses a bag of eligible recordings instead of always making an unrestricted random choice.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-shuffle-bag-wave-player.png">
+    <meta name="twitter:image:alt" content="AP: Shuffle-Bag Wave Player">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/shuffle-bag-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Trigger the graph repeatedly and listen for distributed choices. Try <code translate="no" v-pre>Seed</code> with a known nonzero value to reproduce a sequence while debugging. Increase <code translate="no" v-pre>Max Voices</code> only if simultaneous playback is actually required.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-shuffle-bag-wave-player.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-shuffle-bag-wave-player.png" alt="Setup Shuffle Bag Wave Player — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="812" height="446" />
+    <figcaption class="caption">Setup Shuffle Bag Wave Player — AudioPhysx</figcaption>
+</figure>
 <p>Use <code translate="no" v-pre>Reset Bag</code> when you intentionally want to abandon the current selection history, such as after moving to a completely different interaction context. Resetting the bag does not automatically stop existing voices, so the sound that is already audible need not be cut off.</p>
 <p><code translate="no" v-pre>Seed</code> controls reproducibility. A fixed, nonzero seed is useful when testing the same sequence repeatedly; the source defines zero as a request for a new random seed. <code translate="no" v-pre>Pitch Shift (st)</code> and <code translate="no" v-pre>Gain (dB)</code> affect newly started voices, not the weights. <code translate="no" v-pre>Max Voices</code> controls simultaneous playback. Rejected selections are reported through <code translate="no" v-pre>On Rejected</code> when there is no playable eligible choice or available voice.</p>
 <p><strong>Practical limitations.</strong> This node is not a content-quality substitute: obviously different loudness or inconsistent noise floors can reveal the individual recording choices. Very high weights may cause the distribution to feel less even than expected, and zero-weight entries are intentionally ineligible. Check selection in a realistic playback run rather than assuming a handful of preview clicks establishes the distribution.</p>

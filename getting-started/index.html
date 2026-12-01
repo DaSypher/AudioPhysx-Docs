@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/getting-started/">
     <meta property="og:title" content="Getting started with AudioPhysx">
     <meta property="og:description" content="The fastest way to understand AudioPhysx is to make one sound work end to end before building a complicated acoustic system. You can begin with an ordinary imported recording, one trigger and a stereo MetaSound Source.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/setup/node-search.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Getting started with AudioPhysx">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/getting-started/">
     <meta name="twitter:title" content="Getting started with AudioPhysx">
     <meta name="twitter:description" content="The fastest way to understand AudioPhysx is to make one sound work end to end before building a complicated acoustic system. You can begin with an ordinary imported recording, one trigger and a stereo MetaSound Source.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/setup/node-search.png">
+    <meta name="twitter:image:alt" content="Getting started with AudioPhysx">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/getting-started/readme.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -142,7 +148,10 @@
 <p><strong>Build <a href="first-metasound/">your first MetaSound</a>.</strong> The tutorial uses Sequence Wave Player because it demonstrates how playback timing and completion work without needing gameplay path queries or project-wide acoustic settings. After that, the <a href="stereo-routing/">stereo routing guide</a> explains how to keep Left and Right channels or fold them down to mono for appropriate 3D sources.</p>
 <p><strong>Add game integration when the sound needs it.</strong> The Blueprint section explains how to obtain the physical material from a hit, submit a projectile path, and query a selected acoustic route. These calculations are useful, but they should not be made prerequisites for a simple random or layered sound effect.</p>
 <p>If something does not play, use the <a href="checklist/">setup checklist</a> and <a href="../support/troubleshooting/">troubleshooting</a>. It is usually faster to isolate one missing Wave Asset or trigger than to adjust ten unrelated DSP settings.</p>
-<!-- IMAGE SLOT: site/static/images/setup/node-search.png -->
+<figure class="content-center">
+    <img src="../static/images/setup/node-search.png" alt="Node Search — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="403" height="410" />
+    <figcaption class="caption">Node Search — AudioPhysx</figcaption>
+</figure>
 
                 
                 <!-- Required only on API pages -->

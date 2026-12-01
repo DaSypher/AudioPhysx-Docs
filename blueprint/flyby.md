@@ -10,6 +10,8 @@ The Blueprint API provides **AP: Calculate Flyby**, which reports the closest po
 
 Create a **Stereo MetaSound Source** and add [AP: Flyby Wave Player](../metasound/playback-nodes/flyby-wave-player.md). In **Whizz Waves**, add several recordings of a projectile passing nearby. **Crack Waves** is optional and supplies the separate sharp layer when the world-side result requests a shock effect. Connect the node's **Out Left** and **Out Right** to the corresponding Source outputs.
 
+![Graph Flyby Metasound — AudioPhysx](../static/images/graphs/graph-flyby-metasound.png)
+
 Before testing the Blueprint, expose five Float inputs on the MetaSound Source. They carry the calculated distance, speed, intensity, speed of sound and shock state. The world subsystem sets these controls before the sound starts, so their names must match exactly. You can find the full spelling in the expandable reference below rather than memorizing a long list while building the graph.
 
 ==- Exact MetaSound parameter names
@@ -29,6 +31,8 @@ These names come from the current AudioPhysx flyby world subsystem. Spelling and
 For a hitscan shot, use the muzzle or trace start as **PathStart** and the impact point or maximum trace end as **PathEnd**. Pass the MetaSound Source as **FlybyMetaSound**. Projectile speed is measured in **metres per second**, the audible radius is measured in **metres**, and the path positions are Unreal world locations (normally centimetres). A fresh hitscan event usually has a path age of zero.
 
 Call **AP: Play Projectile Flyby** once for that shot. First test a path that passes close beside the listener, then move the line outside your audible radius and confirm the helper no longer accepts it. Once the geometry behaves as expected, fine-tune the wave selection, level and spatialization.
+
+![Bp Flyby Hitscan — AudioPhysx](../static/images/blueprint/bp-flyby-hitscan.png)
 
 For physical projectiles, send actual successive movement segments instead of one imagined future path. If supplied, **ProjectileInstance** should identify the individual projectile rather than the weapon that fires it. This allows repeated segments of the same bullet to be handled without making unrelated bullets look identical to the scheduler. **PathAgeSeconds** describes how old the supplied segment is and affects the timing estimate.
 

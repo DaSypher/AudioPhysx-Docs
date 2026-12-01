@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player/">
     <meta property="og:title" content="AP: Random Wave Player">
     <meta property="og:description" content="A reliable starting point for any event that should sound familiar without replaying precisely the same recording every time.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-random-wave-player.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Random Wave Player">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player/">
     <meta name="twitter:title" content="AP: Random Wave Player">
     <meta name="twitter:description" content="A reliable starting point for any event that should sound familiar without replaying precisely the same recording every time.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-random-wave-player.png">
+    <meta name="twitter:image:alt" content="AP: Random Wave Player">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Play the Source several times and check <code translate="no" v-pre>Selected Index</code> if you are debugging which take was chosen. Rapidly retrigger to confirm your chosen voice limit is appropriate. <code translate="no" v-pre>On Rejected</code> is a useful signal when nothing can play.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-random-wave-player.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-random-wave-player.png" alt="Setup Random Wave Player — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="784" height="430" />
+    <figcaption class="caption">Setup Random Wave Player — AudioPhysx</figcaption>
+</figure>
 <p>When <code translate="no" v-pre>No Immediate Repeat</code> is enabled, the node attempts to avoid selecting the previous recording when there is more than one valid option. <code translate="no" v-pre>Selected Index</code> makes it easy to confirm that selection is working even when the recordings happen to sound similar.</p>
 <p><code translate="no" v-pre>Pitch Shift (st)</code> alters playback pitch in semitones; positive values are higher, negative values lower. This is a playback-rate-style change, so consider how it affects perceived duration and naturalness. <code translate="no" v-pre>Max Voices</code> limits how many recordings may exist simultaneously. <code translate="no" v-pre>On Finished</code> indicates natural completion of the final active voice, whereas <code translate="no" v-pre>On Rejected</code> identifies an unsuccessful start request rather than playing a replacement silence. These are event outputs, not audio buffers.</p>
 <p><strong>Practical limitations.</strong> For performance, avoid setting voice capacity arbitrarily high on effects triggered dozens of times per frame. More active voices mean more decoding and mixing work. Audition realistic bursts in a packaged Development build and verify that the sound still follows the gameplay event when the pool is busy. A single long ambient recording would generally be better served by a normal Unreal playback workflow than a constantly retriggered random one-shot player.</p>

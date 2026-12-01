@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/source-directivity/">
     <meta property="og:title" content="AP: Source Directivity">
     <meta property="og:description" content="Make the source sound different when the listener stands in front of it, beside it, or behind it.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-source-directivity.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Source Directivity">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/source-directivity/">
     <meta name="twitter:title" content="AP: Source Directivity">
     <meta name="twitter:description" content="Make the source sound different when the listener stands in front of it, beside it, or behind it.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-source-directivity.png">
+    <meta name="twitter:image:alt" content="AP: Source Directivity">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/source-directivity.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>When the manual test is convincing, connect a changing angle from your game and use <code translate="no" v-pre>Smoothing (ms)</code> to prevent stepped changes. Compare with Unreal attenuation to avoid excessive double directivity.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-source-directivity.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-source-directivity.png" alt="Setup Source Directivity — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1150" height="501" />
+    <figcaption class="caption">Setup Source Directivity — AudioPhysx</figcaption>
+</figure>
 <p>Tune <code translate="no" v-pre>Low Frequency Directivity (%)</code> separately from the overall directional strength. If bass seems to disappear when the listener walks behind the source, make the low-frequency treatment less aggressive. Use <code translate="no" v-pre>Smoothing (ms)</code> to reduce stepping when the input angle is updated at game-thread intervals.</p>
 <p><code translate="no" v-pre>Angle (deg)</code> controls the facing relationship, <code translate="no" v-pre>Directivity (%)</code> controls how pronounced the effect is, and <code translate="no" v-pre>Rear Attenuation (dB)</code> sets a maximum rear loss. <code translate="no" v-pre>Crossover (Hz)</code> separates the low and high frequency approximations. The node does not implement 3D panning by itself; Unreal&#x27;s spatializer and attenuation system are still responsible for placing the sound in the world.</p>
 <p><strong>Practical limitations.</strong> Carefully check the source-forward convention and whether your game returns a signed or unsigned angle. A value that always describes absolute separation can be correct for a symmetric forward/back model, but a miscomputed vector can reverse the effect. Also avoid stacking this with another strong directivity configuration in the same Source without comparing the combined result.</p>

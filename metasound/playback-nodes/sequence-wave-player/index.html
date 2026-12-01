@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/sequence-wave-player/">
     <meta property="og:title" content="AP: Sequence Wave Player">
     <meta property="og:description" content="Play several recordings one after another, using the recordings themselves to determine when each step should advance.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-sequence-wave-player.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Sequence Wave Player">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/sequence-wave-player/">
     <meta name="twitter:title" content="AP: Sequence Wave Player">
     <meta name="twitter:description" content="Play several recordings one after another, using the recordings themselves to determine when each step should advance.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-sequence-wave-player.png">
+    <meta name="twitter:image:alt" content="AP: Sequence Wave Player">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/sequence-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Audition once, then replace the middle recording with a longer clip. The third recording should start only after the new middle clip ends. Test <code translate="no" v-pre>Stop</code> separately to distinguish cancellation from natural completion.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-sequence-wave-player.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-sequence-wave-player.png" alt="Setup Sequence Wave Player — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="811" height="384" />
+    <figcaption class="caption">Setup Sequence Wave Player — AudioPhysx</figcaption>
+</figure>
 <p>Audition with a deliberately longer recording in the middle and verify that the third sound begins after it, not at a fixed elapsed time. <code translate="no" v-pre>Play</code> again restarts the sequence; <code translate="no" v-pre>Stop</code> explicitly cancels playback without claiming natural completion.</p>
 <p><code translate="no" v-pre>Loop Sequence</code> repeats the complete set after the last playable entry. That can make sense for a repetitive machine pattern, but it is not a held gun trigger or a release phase. <code translate="no" v-pre>On Finished</code> is meaningful for a non-looping pass after the final recording has naturally ended. For sustained gunfire with a stop-triggered outro, prefer the specialized Start Loop End Player.</p>
 <p><strong>Practical limitations.</strong> This node does not randomly choose the contents of its steps: the selected Wave Asset for each slot is fixed in the graph. If you need an ordered action with a different take at each phase, use Random Sequence. If recordings must overlap rather than follow completion, use Layered Wave Player. These distinctions matter more for believable sound design than the number of pins on the nodes.</p>

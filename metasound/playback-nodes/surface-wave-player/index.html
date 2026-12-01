@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/surface-wave-player/">
     <meta property="og:title" content="AP: Surface Wave Player">
     <meta property="og:description" content="Use Unreal physical surface types to select footstep, impact or interaction variations through one MetaSound player.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-surface-wave-player.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Surface Wave Player">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/surface-wave-player/">
     <meta name="twitter:title" content="AP: Surface Wave Player">
     <meta name="twitter:description" content="Use Unreal physical surface types to select footstep, impact or interaction variations through one MetaSound player.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-surface-wave-player.png">
+    <meta name="twitter:image:alt" content="AP: Surface Wave Player">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/surface-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Test two configured surface types and an unmatched type. After changing the project route list, inspect existing saved graphs for changed pins before resaving them.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-surface-wave-player.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-surface-wave-player.png" alt="Setup Surface Wave Player — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1090" height="608" />
+    <figcaption class="caption">Setup Surface Wave Player — AudioPhysx</figcaption>
+</figure>
 <p>Test three cases separately: one surface with an exact route, another configured route, and an intentionally unmapped surface. You should be able to tell which pool is selected without changing the gameplay event timing.</p>
 <p><code translate="no" v-pre>Max Voices</code> controls the maximum number of overlapping recordings. <code translate="no" v-pre>No Immediate Repeat</code> is useful with several takes per surface, but cannot guarantee variation with only one valid recording. <code translate="no" v-pre>Default Volume</code> balances the fallback pool; route-specific volume controls balance authored surfaces. The player&#x27;s <code translate="no" v-pre>On Finished</code> output reflects natural completion of the last playing voice.</p>
 <p><strong>Practical limitations.</strong> This is one of the nodes most sensitive to configuration changes. If you disable or reorder configured surfaces, saved node pins may change and connections can be lost or become stale. Back up affected MetaSound assets before modifying the surface route settings. Do not assume editing a Physics Material asset alone updates the player&#x27;s route list; verify what the gameplay trace supplies.</p>

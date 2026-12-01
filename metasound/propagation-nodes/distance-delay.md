@@ -31,6 +31,8 @@ Choose `Max Delay (s)` large enough for your scenario before the graph starts. T
 Audition the original impact and the delayed one from a greater distance. Avoid adding a second manual delay elsewhere without accounting for the combined result.
 >>>
 
+![Setup Distance Delay — AudioPhysx](../../static/images/graphs/setup-distance-delay.png)
+
 Compare a short sample at a near distance with the same sample at a much greater distance. Listen for increased arrival time, not pitch change. Keep the Source alive until delayed audio has finished; the node itself does not supply a separate `On Finished` trigger.
 
 `Max Delay (s)` is a **capacity allocation** made when the operator is constructed; increasing it consumes additional memory for each instance. `Relatch` recalculates the current propagation delay and clears a previous pending tail rather than mixing two unrelated event histories. The node is intended for a captured distance, so use Dynamic Propagation when the sound path should evolve continuously during playback.

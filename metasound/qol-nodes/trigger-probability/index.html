@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-probability/">
     <meta property="og:title" content="AP: Trigger Probability">
     <meta property="og:description" content="Make optional sound details happen occasionally rather than on every gameplay event.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-trigger-probability.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Trigger Probability">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-probability/">
     <meta name="twitter:title" content="AP: Trigger Probability">
     <meta name="twitter:description" content="Make optional sound details happen occasionally rather than on every gameplay event.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-trigger-probability.png">
+    <meta name="twitter:image:alt" content="AP: Trigger Probability">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-probability.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Trigger repeatedly. Expect occasional playback, not an exact one-in-four schedule. <code translate="no" v-pre>On Rejected</code> and <code translate="no" v-pre>Last Roll</code> can help explain why an individual event did not play.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-trigger-probability.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-trigger-probability.png" alt="Setup Trigger Probability — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1139" height="297" />
+    <figcaption class="caption">Setup Trigger Probability — AudioPhysx</figcaption>
+</figure>
 <p>Test the extremes first: zero probability should never pass a trigger, and one should always pass. Only then choose an intermediate value appropriate to the desired density.</p>
 <p><code translate="no" v-pre>Probability</code> is sampled once per audio block and lies between 0 and 1. The source accepts a nonnegative deterministic <code translate="no" v-pre>Seed</code>; <code translate="no" v-pre>-1</code> requests a new random seed. <code translate="no" v-pre>Last Roll</code> is a block-rate Float that reports the latest draw and begins at a sentinel value before any event arrives. That makes it useful for debugging selection without confusing a numeric value with an audio output.</p>
 <p><strong>Practical limitations.</strong> If a specific recording must be heard at least once during a finite gameplay cycle, a simple probability gate is the wrong tool. Use a deterministic schedule or a bag-style selection instead. Also avoid hiding a key gameplay cue behind an optional probability gate unless the player has another reliable way to understand the event.</p>

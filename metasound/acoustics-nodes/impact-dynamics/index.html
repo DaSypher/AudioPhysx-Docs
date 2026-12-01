@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/impact-dynamics/">
     <meta property="og:title" content="AP: Impact Dynamics">
     <meta property="og:description" content="Use one impact recording more expressively by changing its attack and colour according to how hard the impact was.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-impact-dynamics.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Impact Dynamics">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/impact-dynamics/">
     <meta name="twitter:title" content="AP: Impact Dynamics">
     <meta name="twitter:description" content="Use one impact recording more expressively by changing its attack and colour according to how hard the impact was.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-impact-dynamics.png">
+    <meta name="twitter:image:alt" content="AP: Impact Dynamics">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/impact-dynamics.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Trigger with a low strength and then a higher strength. Adjust <code translate="no" v-pre>Transient Boost</code> and <code translate="no" v-pre>Transient Time (ms)</code> carefully; compare <code translate="no" v-pre>Applied Strength</code> to verify the control is reaching the processor.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-impact-dynamics.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-impact-dynamics.png" alt="Setup Impact Dynamics — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1162" height="570" />
+    <figcaption class="caption">Setup Impact Dynamics — AudioPhysx</figcaption>
+</figure>
 <p>The output includes <code translate="no" v-pre>Applied Strength</code>, which exposes the clamped value used by the processor. That makes it useful for checking whether gameplay is sending valid input and whether the strength normalization behaves as you expect.</p>
 <p><code translate="no" v-pre>Soft Gain</code> and <code translate="no" v-pre>Hard Gain</code> are <strong>linear gain controls</strong>, while the cutoff inputs are in hertz. <code translate="no" v-pre>Transient Boost</code> adds attack emphasis, with <code translate="no" v-pre>Transient Time (ms)</code> determining how long that emphasis lasts. Excessive transient gain can create sharp peaks and clipping, especially when multiple impacts overlap. A normalized strength represents an authored mapping from gameplay force, not a universal physical unit such as newtons.</p>
 <p><strong>Practical limitations.</strong> A strong impact can consist of several physical stages—first contact, material resonance and secondary movement—so dynamics processing cannot replace all variation in source recordings. Use a good base sound, and consider Layered Wave Player or material-based selection when a change in physical material is more important than a change in force. Profile simultaneous impacts in a dense scene before raising every node&#x27;s transient enhancement.</p>

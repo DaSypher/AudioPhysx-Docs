@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/distance-delay/">
     <meta property="og:title" content="AP: Distance Delay">
     <meta property="og:description" content="Delay a sound by its estimated travel time across an authored source-to-listener distance.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-distance-delay.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Distance Delay">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/distance-delay/">
     <meta name="twitter:title" content="AP: Distance Delay">
     <meta name="twitter:description" content="Delay a sound by its estimated travel time across an authored source-to-listener distance.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-distance-delay.png">
+    <meta name="twitter:image:alt" content="AP: Distance Delay">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/distance-delay.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Audition the original impact and the delayed one from a greater distance. Avoid adding a second manual delay elsewhere without accounting for the combined result.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-distance-delay.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-distance-delay.png" alt="Setup Distance Delay — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1089" height="482" />
+    <figcaption class="caption">Setup Distance Delay — AudioPhysx</figcaption>
+</figure>
 <p>Compare a short sample at a near distance with the same sample at a much greater distance. Listen for increased arrival time, not pitch change. Keep the Source alive until delayed audio has finished; the node itself does not supply a separate <code translate="no" v-pre>On Finished</code> trigger.</p>
 <p><code translate="no" v-pre>Max Delay (s)</code> is a <strong>capacity allocation</strong> made when the operator is constructed; increasing it consumes additional memory for each instance. <code translate="no" v-pre>Relatch</code> recalculates the current propagation delay and clears a previous pending tail rather than mixing two unrelated event histories. The node is intended for a captured distance, so use Dynamic Propagation when the sound path should evolve continuously during playback.</p>
 <p><strong>Practical limitations.</strong> Unreal distances are normally in centimetres; sound speed here is explicitly metres per second. Incorrect conversion can create a delay off by a factor of 100. Be mindful of total time when a Wave Player, an acoustic path processor and a manually delayed gameplay event are all present; applying the same travel delay several times can make the result unrealistically late.</p>

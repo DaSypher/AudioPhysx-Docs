@@ -31,6 +31,8 @@ Connect Source `On Play` to `Play`, then wire `Out Left` and `Out Right` to the 
 Audition the combined effect and adjust gain/delay until the layers form one coherent event. Use `Active Layers` and `On Rejected` to investigate capacity issues; summing multiple loud layers can clip.
 >>>
 
+![Setup Layered Wave Player — AudioPhysx](../../static/images/graphs/setup-layered-wave-player.png)
+
 The node treats one stack as a coordinated event. If it cannot reserve sufficient voices for an eligible stack, it can reject the request rather than partially starting only some layers. `Active Layers` helps diagnose how much of the voice budget is currently occupied.
 
 `Layer Gains (dB)` are per-layer trims, not master volume. `Layer Pitch (st)` uses semitone offsets, and `Layer Delays (ms)` shifts the start time of each layer by up to the configured supported range. `Max Voices` is the total voice budget across currently playing stacks, not the number of possible layer slots. `On Rejected` reports a stack that could not start; `On Finished` indicates natural completion after the final active layer.

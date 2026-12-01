@@ -31,6 +31,8 @@ Use `Pitch Ratio` with a pitch-rate input designed for a **multiplier**. A pin i
 Audition a smooth pass-by. If another node or Unreal attenuation already applies Doppler, avoid applying a second full-strength shift.
 >>>
 
+![Setup Doppler Ratio — AudioPhysx](../../static/images/graphs/setup-doppler-ratio.png)
+
 Check a stationary case first: the ratio should be near the neutral value. Then test approaching and receding motion and confirm the resulting multiplier changes in the expected direction. Some downstream pitch inputs use semitones rather than ratios, so check the receiving node's unit before making the connection.
 
 `Pitch Ratio` is not an octave/semitone value and is not an audio buffer. The source's `Speed of Sound (m/s)` input defaults to an ordinary air value and sets the scale of the effect. No panning, attenuation, or travel delay is added in this node; it is a small mathematical part of a larger audio graph.

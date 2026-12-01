@@ -8,6 +8,8 @@ Most Wave Players expose `Out Left` and `Out Right`. Acoustic processors commonl
 
 A basic full-stereo path might begin with `AP: Random Wave Player`, continue through `AP: Material Transmission`, and then feed a stereo MetaSound Source. Connect the player's Left output to the processor's Left input and Right to Right. The processor's Left and Right outputs then connect to the corresponding Source channels. If you accidentally connect the same channel to both inputs, you may hear duplicated mono rather than the original stereo recording.
 
+![Graph Stereo Overview — AudioPhysx](../static/images/graphs/graph-stereo-overview.png)
+
 This also means you can combine source design and processing more freely. A Layered Wave Player can mix a stereo mechanical texture with other recordings; Early Reflections can preserve independent channel history; Dynamic Propagation can delay each stereo channel without first summing them. The effects still have limits and shared physical controls, but stereo content is no longer discarded merely because the plugin's internal renderer has a mono output.
 
 ## When mono is still the better result

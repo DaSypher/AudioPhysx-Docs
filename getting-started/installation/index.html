@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/getting-started/installation/">
     <meta property="og:title" content="Installing the plugin">
     <meta property="og:description" content="AudioPhysx can be installed either as a finished, compatible Fab code plugin or from a complete source distribution. This guide describes both approaches, but the current documentation package does not contain or redistribute the paid plugin source.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/setup/plugin-enabled.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Installing the plugin">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/getting-started/installation/">
     <meta name="twitter:title" content="Installing the plugin">
     <meta name="twitter:description" content="AudioPhysx can be installed either as a finished, compatible Fab code plugin or from a complete source distribution. This guide describes both approaches, but the current documentation package does not contain or redistribute the paid plugin source.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/setup/plugin-enabled.png">
+    <meta name="twitter:image:alt" content="Installing the plugin">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/getting-started/installation.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -139,7 +145,10 @@
 <h2 id="install-and-verify">Install and verify</h2>
 <p><strong>If you have the Fab package</strong>, follow the supported Unreal/Fab installation flow for a verified engine version. Open your project, go to <strong>Edit → Plugins</strong> and confirm that AudioPhysx is enabled. Restart the Editor when prompted. The exact Launcher/Fab steps should be checked with the final released package, as the commercial installation has not been independently tested during this documentation task.</p>
 <p><strong>If you have the source distribution</strong>, close Unreal Editor and disable Live Coding. Place the complete plugin directory—including <code translate="no" v-pre>AudioPhysx.uplugin</code> and the <code translate="no" v-pre>Source</code> folder—under <code translate="no" v-pre>YourProject/Plugins/AudioPhysx/</code>. Regenerate project files if necessary, compile the Editor target with the appropriate toolchain, and reopen the project. Do not mix old and new implementations of a node: duplicate registration functions and stale generated headers can cause misleading linker or startup errors.</p>
-<!-- IMAGE SLOT: site/static/images/setup/plugin-enabled.png -->
+<figure class="content-center">
+    <img src="../../static/images/setup/plugin-enabled.png" alt="Plugin Enabled — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1244" height="134" />
+    <figcaption class="caption">Plugin Enabled — AudioPhysx</figcaption>
+</figure>
 <p><strong>Check the result in a MetaSound Source.</strong> Create a stereo MetaSound Source and search for <code translate="no" v-pre>AP: Random Wave Player</code> or <code translate="no" v-pre>AudioPhysx</code> in the node palette. Confirm the Wave Player has <code translate="no" v-pre>Out Left</code> and <code translate="no" v-pre>Out Right</code> pins, and confirm that <code translate="no" v-pre>AP: Stereo to Mono</code> is available in QoL. This is a useful sanity check that the current stereo build, rather than an older mono DLL, has loaded.</p>
 <p>If the plugin appears in the Plugins window but nodes are unavailable, inspect the Editor startup log and the first meaningful build or MetaSound registration message. A successful checkbox state does not prove the module has loaded its native nodes correctly. If you need to clear old build outputs, close the Editor before removing generated <code translate="no" v-pre>Binaries</code> and <code translate="no" v-pre>Intermediate</code> for a clean source rebuild.</p>
 <h2 id="avoid-damaging-existing-metasounds">Avoid damaging existing MetaSounds</h2>

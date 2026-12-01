@@ -31,6 +31,8 @@ Feed the exact material path into `Hit PhysMat Path` and send an event to `Play`
 Try a configured material, then an unknown path. Confirm the sound selection matches your route configuration or falls back correctly. Paths are not the same thing as a surface-type integer.
 >>>
 
+![Setup Physmat Wave Player — AudioPhysx](../../static/images/graphs/setup-physmat-wave-player.png)
+
 The route entries have their own `Volume` values. The default pool has `Default Volume`, so you can balance the fallback separately. `Max Voices` and `No Immediate Repeat` make frequent footstep or impact requests more manageable.
 
 An asset path is not merely the friendly display name shown in the Content Browser. Moving or renaming Physical Material assets can invalidate old paths. `On Rejected` indicates a playback request that could not start, while `On Finished` indicates the final naturally completing voice. Test what your trace returns rather than assuming a visual material assignment automatically identifies the relevant Physical Material.

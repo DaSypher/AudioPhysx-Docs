@@ -31,6 +31,8 @@ Connect `Out Left` to the Source left output and `Out Right` to its right output
 Play the Source several times and check `Selected Index` if you are debugging which take was chosen. Rapidly retrigger to confirm your chosen voice limit is appropriate. `On Rejected` is a useful signal when nothing can play.
 >>>
 
+![Setup Random Wave Player — AudioPhysx](../../static/images/graphs/setup-random-wave-player.png)
+
 When `No Immediate Repeat` is enabled, the node attempts to avoid selecting the previous recording when there is more than one valid option. `Selected Index` makes it easy to confirm that selection is working even when the recordings happen to sound similar.
 
 `Pitch Shift (st)` alters playback pitch in semitones; positive values are higher, negative values lower. This is a playback-rate-style change, so consider how it affects perceived duration and naturalness. `Max Voices` limits how many recordings may exist simultaneously. `On Finished` indicates natural completion of the final active voice, whereas `On Rejected` identifies an unsuccessful start request rather than playing a replacement silence. These are event outputs, not audio buffers.

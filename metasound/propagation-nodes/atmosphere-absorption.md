@@ -31,6 +31,8 @@ Provide values for `Temperature (C)`, `Humidity (%)` and `Pressure (kPa)` that r
 Audition the same audio at different distances. Listen mainly to the changing brightness. Check any existing Unreal air-absorption settings so you do not apply the same effect twice.
 >>>
 
+![Setup Atmosphere Absorption — AudioPhysx](../../static/images/graphs/setup-atmosphere-absorption.png)
+
 Audition the source first without absorption, then with a moderate distance and eventually a very long distance. If the result becomes unnaturally muffled early, inspect whether Unreal's own air-absorption attenuation is also enabled.
 
 `Temperature (C)` uses degrees Celsius; `Humidity (%)` is relative humidity; `Pressure (kPa)` is kilopascals. `Distance (cm)` is the travelled path length in Unreal centimetres. These units are not interchangeable with the flyby system's metre-based closest approach, and a wrong distance conversion can make any physically inspired model appear dramatically incorrect.

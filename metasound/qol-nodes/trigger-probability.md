@@ -31,6 +31,8 @@ Connect `On Passed` to the Wave Player `Play`. Route its stereo outputs to the S
 Trigger repeatedly. Expect occasional playback, not an exact one-in-four schedule. `On Rejected` and `Last Roll` can help explain why an individual event did not play.
 >>>
 
+![Setup Trigger Probability — AudioPhysx](../../static/images/graphs/setup-trigger-probability.png)
+
 Test the extremes first: zero probability should never pass a trigger, and one should always pass. Only then choose an intermediate value appropriate to the desired density.
 
 `Probability` is sampled once per audio block and lies between 0 and 1. The source accepts a nonnegative deterministic `Seed`; `-1` requests a new random seed. `Last Roll` is a block-rate Float that reports the latest draw and begins at a sentinel value before any event arrives. That makes it useful for debugging selection without confusing a numeric value with an audio output.

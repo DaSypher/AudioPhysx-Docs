@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/">
     <meta property="og:title" content="AudioPhysx">
     <meta property="og:description" content="A MetaSound and Blueprint toolkit for responsive, carefully designed Unreal Engine audio. AudioPhysx brings together flexible sample players, physically">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/graph-stereo-overview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AudioPhysx">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/">
     <meta name="twitter:title" content="AudioPhysx">
     <meta name="twitter:description" content="A MetaSound and Blueprint toolkit for responsive, carefully designed Unreal Engine audio. AudioPhysx brings together flexible sample players, physically">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/graph-stereo-overview.png">
+    <meta name="twitter:image:alt" content="AudioPhysx">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/readme.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -204,7 +210,10 @@
 <p><strong>Playback tools</strong> handle the details that become repetitive in ordinary graphs: non-identical one-shots, shuffle-bag history, fixed and random sequences, synchronized layers, physical-material routing and held actions with proper endings. For example, the Start Loop End Player can schedule overlapping gunshot variations from a real RPM value while preserving a release tail when the player stops firing.</p>
 <p><strong>Acoustic tools</strong> take meaningful data from the world and transform the sound rather than guessing geometry from audio samples. Material Transmission filters sound that passes through barriers; Acoustic Paths renders one world-selected route; Early Reflections adds a lightweight sense of local space; Source Directivity can make the front of a speaker sound different from its rear. Each tool has its own purpose and limitations, explained in its reference page.</p>
 <p><strong>Stereo is now a first-class signal path.</strong> The playback and stereo DSP nodes provide <code translate="no" v-pre>Out Left</code> and <code translate="no" v-pre>Out Right</code>, preserving genuine channel differences. If the final sound should become a mono point-source emitter, <code translate="no" v-pre>AP: Stereo to Mono</code> performs an explicit fold-down. The format decision belongs to the sound designer rather than being forced by every intermediate node. <a href="getting-started/stereo-routing/">Read the stereo guide</a>.</p>
-<!-- IMAGE SLOT: site/static/images/graphs/graph-stereo-overview.png -->
+<figure class="content-center">
+    <img src="static/images/graphs/graph-stereo-overview.png" alt="Graph Stereo Overview — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1123" height="502" />
+    <figcaption class="caption">Graph Stereo Overview — AudioPhysx</figcaption>
+</figure>
 <h2 id="how-to-get-a-convincing-result">How to get a convincing result</h2>
 <p>Start with good source recordings and one clear goal. Choose a player that solves the required event timing, then add only processing that supplies a distinct audible benefit. A distance-based selection, a Doppler effect and a wall-transmission filter are three different tools; none automatically fixes an inaccurate listener position or a poorly edited Wave Asset. AudioPhysx aims to make these decisions approachable without pretending that every source must use every processor.</p>
 <p>For a first exercise, follow <a href="getting-started/first-metasound/">your first MetaSound</a>. If you already know MetaSounds, go straight to the <a href="metasound/">node library</a>. You can also browse <a href="examples/">examples</a> or check <a href="support/troubleshooting/">troubleshooting</a> when an installed graph does not behave as expected.</p>

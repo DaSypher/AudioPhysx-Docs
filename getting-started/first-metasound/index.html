@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/getting-started/first-metasound/">
     <meta property="og:title" content="Your first AudioPhysx MetaSound">
     <meta property="og:description" content="This example builds an action sound with three stages: a short click, a mechanical movement and a final latch. You will trigger the entire action once, and the Sequence Wave Player will start each recording after the preceding one finishes.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/graph-first-sequence.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Your first AudioPhysx MetaSound">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/getting-started/first-metasound/">
     <meta name="twitter:title" content="Your first AudioPhysx MetaSound">
     <meta name="twitter:description" content="This example builds an action sound with three stages: a short click, a mechanical movement and a final latch. You will trigger the entire action once, and the Sequence Wave Player will start each recording after the preceding one finishes.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/graph-first-sequence.png">
+    <meta name="twitter:image:alt" content="Your first AudioPhysx MetaSound">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/getting-started/first-metasound.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -139,7 +145,10 @@
 <h2 id="assemble-the-graph">Assemble the graph</h2>
 <p>Create a <strong>stereo MetaSound Source</strong> and import three Wave Assets that you can distinguish easily. They may be mono or stereo recordings, but the AudioPhysx player will expose two channel outputs in the graph. Add <code translate="no" v-pre>AP: Sequence Wave Player</code> from <strong>AudioPhysx → Playback</strong> and expand the <code translate="no" v-pre>Wave</code> slots to three entries. Put the recordings into those slots in the desired order. The timing comes from the duration of each recording, not from a separate list of manually typed delays.</p>
 <p>Connect the Source&#x27;s <code translate="no" v-pre>On Play</code> trigger to the player&#x27;s <code translate="no" v-pre>Play</code> input. Connect the player&#x27;s <code translate="no" v-pre>Out Left</code> to the stereo Source Left output and <code translate="no" v-pre>Out Right</code> to the Source Right output. With <code translate="no" v-pre>Loop Sequence</code> disabled, you can connect the player&#x27;s <code translate="no" v-pre>On Finished</code> to the MetaSound Source completion trigger when this player is the last audible stage. If you later add Early Reflections or Acoustic Paths, completion should instead account for the tail generated by the downstream processor.</p>
-<!-- IMAGE SLOT: site/static/images/graphs/graph-first-sequence.png -->
+<figure class="content-center">
+    <img src="../../static/images/graphs/graph-first-sequence.png" alt="Graph First Sequence — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="733" height="332" />
+    <figcaption class="caption">Graph First Sequence — AudioPhysx</figcaption>
+</figure>
 <p>Press Preview. The result should sound like one structured action: click, movement, latch. Now swap the middle recording for a much longer file. The last stage should happen later automatically because the player waits for playback completion. This is why a sequence node can be more robust than scheduling every stage with a hard-coded number of milliseconds.</p>
 <h2 id="make-the-design-more-flexible">Make the design more flexible</h2>
 <p>Try turning on <code translate="no" v-pre>Loop Sequence</code>. The complete three-part action should repeat rather than ending after its final clip. Turn looping off again and press <code translate="no" v-pre>Stop</code> while the middle recording is audible. The stop request cancels the sequence; it is not the same thing as completing the sequence naturally, so do not assume it will issue <code translate="no" v-pre>On Finished</code>.</p>

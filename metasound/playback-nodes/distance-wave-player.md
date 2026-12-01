@@ -31,6 +31,8 @@ Connect `On Play` to `Play` and wire `Out Left`/`Out Right` to the Source output
 Set a close distance and trigger the sound, then try a far distance and trigger again. The selected sample should change according to the band. A change in distance does not automatically crossfade a recording already playing.
 >>>
 
+![Setup Distance Wave Player — AudioPhysx](../../static/images/graphs/setup-distance-wave-player.png)
+
 Use `No Immediate Repeat` when several takes exist in a range. Trigger the player in a test level with a known numerical distance before integrating any automatic listener-distance calculation.
 
 `Volume` in a range is a **linear** playback multiplier, not a decibel value. This matters when you match the apparent loudness of near and far captures. `Max Voices` determines permitted overlap, and `On Finished` fires when the final naturally playing voice completes. There is no inherent acoustic air-absorption or Doppler calculation in the selection logic; those are separate responsibilities.

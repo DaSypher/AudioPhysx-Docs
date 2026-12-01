@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/float-smoother/">
     <meta property="og:title" content="AP: Float Smoother">
     <meta property="og:description" content="Turn abrupt control changes into more natural transitions without adding an audio filter to the signal.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-float-smoother.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Float Smoother">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/float-smoother/">
     <meta name="twitter:title" content="AP: Float Smoother">
     <meta name="twitter:description" content="Turn abrupt control changes into more natural transitions without adding an audio filter to the signal.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-float-smoother.png">
+    <meta name="twitter:image:alt" content="AP: Float Smoother">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/float-smoother.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Move <code translate="no" v-pre>Target</code> while listening for less-stepped changes. Trigger <code translate="no" v-pre>Snap</code> when you intentionally need the output to jump to the current value. Do not use this as a replacement for audio-sample filtering.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-float-smoother.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-float-smoother.png" alt="Setup Float Smoother — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="511" height="267" />
+    <figcaption class="caption">Setup Float Smoother — AudioPhysx</figcaption>
+</figure>
 <p>Keep your graph simple by using one Smoother before several consumers when they should all respond to the same conditioned value. Avoid creating independent smoothers for the same source unless they genuinely need different time responses.</p>
 <p><code translate="no" v-pre>Rise (ms)</code> applies when the target is above the current output; <code translate="no" v-pre>Fall (ms)</code> applies when it is below. A zero time in a direction snaps immediately. <code translate="no" v-pre>Snap</code> overrides the smoothing state for that block. Because <code translate="no" v-pre>Smoothed</code> is block-rate, it should not be used as though it were a full audio-rate oscillating signal.</p>
 <p><strong>Practical limitations.</strong> When a sound crackles after parameter updates, identify whether the discontinuity is in a numeric control or in audio samples. This node helps the former; it cannot repair a damaged recording or replace a de-clicking DSP stage. Test rapidly moving values and scene resets to ensure the response does not lag behind meaningful gameplay state changes.</p>

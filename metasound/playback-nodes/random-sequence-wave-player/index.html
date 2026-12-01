@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-sequence-wave-player/">
     <meta property="og:title" content="AP: Random Sequence Wave Player">
     <meta property="og:description" content="A predictable beginning, middle and end—but with fresh recording choices inside every stage.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-random-sequence-wave-player.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Random Sequence Wave Player">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-sequence-wave-player/">
     <meta name="twitter:title" content="AP: Random Sequence Wave Player">
     <meta name="twitter:description" content="A predictable beginning, middle and end—but with fresh recording choices inside every stage.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-random-sequence-wave-player.png">
+    <meta name="twitter:image:alt" content="AP: Random Sequence Wave Player">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-sequence-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Trigger the complete sequence repeatedly. Each step should play one selected take to completion before the next starts, while the three stages retain their fixed order. Test an empty step to understand skipped-stage behaviour.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-random-sequence-wave-player.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-random-sequence-wave-player.png" alt="Setup Random Sequence Wave Player — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="745" height="336" />
+    <figcaption class="caption">Setup Random Sequence Wave Player — AudioPhysx</figcaption>
+</figure>
 <p>For a useful test, create arrays with distinct recordings of different lengths. Trigger the action several times and check that it always visits all available stages in the intended order. Empty or unplayable step entries are handled by the player&#x27;s fallback/skip logic, so missing content can shorten the audible result.</p>
 <p><code translate="no" v-pre>Loop Sequence</code> repeats the whole collection of stages, not just the last recording. <code translate="no" v-pre>Stop</code> immediately stops the action without emitting the natural-completion trigger. The node&#x27;s previous-selection tracking can reduce obvious immediate repetition when there are multiple valid members; it is not intended as a guaranteed shuffle-bag cycle.</p>
 <p><strong>Practical limitations.</strong> Make sure each array contains recordings belonging to the same functional stage. A long release sample accidentally placed in the middle-stage array will delay the final stage by its full length. Likewise, the node cannot automatically synchronize a mechanically meaningful animation; it schedules <strong>audio</strong> by audio completion, so gameplay effects that must coincide with particular subevents may still require event markers or explicit triggers.</p>

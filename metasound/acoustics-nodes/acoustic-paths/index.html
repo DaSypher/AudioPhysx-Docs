@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/acoustic-paths/">
     <meta property="og:title" content="AP: Acoustic Paths">
     <meta property="og:description" content="Render the single acoustic route selected by the world solver, including travel delay and frequency-dependent loss, without creating duplicate sound copies.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-acoustic-paths.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Acoustic Paths">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/acoustic-paths/">
     <meta name="twitter:title" content="AP: Acoustic Paths">
     <meta name="twitter:description" content="Render the single acoustic route selected by the world solver, including travel delay and frequency-dependent loss, without creating duplicate sound copies.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-acoustic-paths.png">
+    <meta name="twitter:image:alt" content="AP: Acoustic Paths">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/acoustic-paths.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>After the authored route works, supply <code translate="no" v-pre>AP.AcousticRoute.Selected</code> from the Acoustic Path Blueprint/world helper. Compare open and obstructed positions; check the actual route array first if the sound is unexpectedly muffled.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-acoustic-paths.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-acoustic-paths.png" alt="Setup Acoustic Paths — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1280" height="502" />
+    <figcaption class="caption">Setup Acoustic Paths — AudioPhysx</figcaption>
+</figure>
 <p>Begin by testing a clear route with near-zero loss and delay, then feed deliberately larger high-band loss and a controlled delay. Listen on headphones to confirm both stereo channels remain independent. Only after the hand-authored test works should you connect the world solver and start debugging barriers or portals.</p>
 <p><code translate="no" v-pre>Smoothing (ms)</code> limits sudden audible changes when the selected route updates. <code translate="no" v-pre>Delay Capacity (ms)</code> reserves the processor&#x27;s delay memory <strong>when the operator is created</strong>. The source documents a compact 128 ms default and recommends a larger 1500 ms capacity only where long cinematic travel time is required. Changing the capacity pin while the graph is running does not resize already allocated storage. The route itself uses positive loss values in decibels, and its array order must never be guessed.</p>
 <p><strong>Practical limitations.</strong> A selected route is only as good as the geometry and acoustic material data supplied to the solver. If the sound is far too muffled, print the path result before trying random filter values. If there is a separate Unreal occlusion or transmission effect downstream, check that you are not double-attenuating the same bands. With a delayed signal, careless completion wiring can cut off the final samples even though the original Wave Player has already finished.</p>

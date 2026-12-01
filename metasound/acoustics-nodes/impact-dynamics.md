@@ -31,6 +31,8 @@ Supply an `Impact Strength` value in the intended normalized range. Start with m
 Trigger with a low strength and then a higher strength. Adjust `Transient Boost` and `Transient Time (ms)` carefully; compare `Applied Strength` to verify the control is reaching the processor.
 >>>
 
+![Setup Impact Dynamics — AudioPhysx](../../static/images/graphs/setup-impact-dynamics.png)
+
 The output includes `Applied Strength`, which exposes the clamped value used by the processor. That makes it useful for checking whether gameplay is sending valid input and whether the strength normalization behaves as you expect.
 
 `Soft Gain` and `Hard Gain` are **linear gain controls**, while the cutoff inputs are in hertz. `Transient Boost` adds attack emphasis, with `Transient Time (ms)` determining how long that emphasis lasts. Excessive transient gain can create sharp peaks and clipping, especially when multiple impacts overlap. A normalized strength represents an authored mapping from gameplay force, not a universal physical unit such as newtons.

@@ -31,6 +31,8 @@ Adjust `Smoothing (ms)` and `Max Doppler (%)` for ordinary motion. Set `Jump Thr
 Move the source toward and away from the listener, then jump it suddenly. Monitor `Doppler Ratio` only for diagnosis or separate use; do not apply the same pitch effect a second time without a deliberate design reason.
 >>>
 
+![Setup Dynamic Propagation — AudioPhysx](../../static/images/graphs/setup-dynamic-propagation.png)
+
 Monitor the `Doppler Ratio` diagnostic output when debugging unusual pitch movement. Because Dynamic Propagation already creates a Doppler-like result through its changing delay, that diagnostic ratio should not be applied again to the same sound as an additional pitch shift unless the exaggeration is deliberate.
 
 `Max Doppler (%)` bounds the audible shift, `Jump Threshold (cm)` sets the displacement considered a discontinuity, and `Jump Crossfade (ms)` reduces abrupt changes around those discontinuities. `Smoothing (ms)` responds to ordinary small movements. `Max Delay (s)` is fixed when the operator is created; very large values or many active sources increase allocated memory.

@@ -31,6 +31,8 @@ Route `Out Left` and `Out Right` to the MetaSound output channels. If no process
 Trigger the complete sequence repeatedly. Each step should play one selected take to completion before the next starts, while the three stages retain their fixed order. Test an empty step to understand skipped-stage behaviour.
 >>>
 
+![Setup Random Sequence Wave Player — AudioPhysx](../../static/images/graphs/setup-random-sequence-wave-player.png)
+
 For a useful test, create arrays with distinct recordings of different lengths. Trigger the action several times and check that it always visits all available stages in the intended order. Empty or unplayable step entries are handled by the player's fallback/skip logic, so missing content can shorten the audible result.
 
 `Loop Sequence` repeats the whole collection of stages, not just the last recording. `Stop` immediately stops the action without emitting the natural-completion trigger. The node's previous-selection tracking can reduce obvious immediate repetition when there are multiple valid members; it is not intended as a guaranteed shuffle-bag cycle.

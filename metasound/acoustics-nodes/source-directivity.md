@@ -31,6 +31,8 @@ Increase `Directivity (%)` gradually and adjust `Rear Attenuation (dB)`. Use `Lo
 When the manual test is convincing, connect a changing angle from your game and use `Smoothing (ms)` to prevent stepped changes. Compare with Unreal attenuation to avoid excessive double directivity.
 >>>
 
+![Setup Source Directivity — AudioPhysx](../../static/images/graphs/setup-source-directivity.png)
+
 Tune `Low Frequency Directivity (%)` separately from the overall directional strength. If bass seems to disappear when the listener walks behind the source, make the low-frequency treatment less aggressive. Use `Smoothing (ms)` to reduce stepping when the input angle is updated at game-thread intervals.
 
 `Angle (deg)` controls the facing relationship, `Directivity (%)` controls how pronounced the effect is, and `Rear Attenuation (dB)` sets a maximum rear loss. `Crossover (Hz)` separates the low and high frequency approximations. The node does not implement 3D panning by itself; Unreal's spatializer and attenuation system are still responsible for placing the sound in the world.

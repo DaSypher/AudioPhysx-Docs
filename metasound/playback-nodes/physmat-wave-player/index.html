@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/physmat-wave-player/">
     <meta property="og:title" content="AP: PhysMat Wave Player">
     <meta property="og:description" content="Choose impact or interaction recordings using the exact Physical Material asset involved in the event.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-physmat-wave-player.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: PhysMat Wave Player">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/physmat-wave-player/">
     <meta name="twitter:title" content="AP: PhysMat Wave Player">
     <meta name="twitter:description" content="Choose impact or interaction recordings using the exact Physical Material asset involved in the event.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-physmat-wave-player.png">
+    <meta name="twitter:image:alt" content="AP: PhysMat Wave Player">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/physmat-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Try a configured material, then an unknown path. Confirm the sound selection matches your route configuration or falls back correctly. Paths are not the same thing as a surface-type integer.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-physmat-wave-player.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-physmat-wave-player.png" alt="Setup Physmat Wave Player — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="905" height="452" />
+    <figcaption class="caption">Setup Physmat Wave Player — AudioPhysx</figcaption>
+</figure>
 <p>The route entries have their own <code translate="no" v-pre>Volume</code> values. The default pool has <code translate="no" v-pre>Default Volume</code>, so you can balance the fallback separately. <code translate="no" v-pre>Max Voices</code> and <code translate="no" v-pre>No Immediate Repeat</code> make frequent footstep or impact requests more manageable.</p>
 <p>An asset path is not merely the friendly display name shown in the Content Browser. Moving or renaming Physical Material assets can invalidate old paths. <code translate="no" v-pre>On Rejected</code> indicates a playback request that could not start, while <code translate="no" v-pre>On Finished</code> indicates the final naturally completing voice. Test what your trace returns rather than assuming a visual material assignment automatically identifies the relevant Physical Material.</p>
 <p><strong>Practical limitations.</strong> If your game only needs the coarse <code translate="no" v-pre>EPhysicalSurface</code> value, Surface Wave Player may be simpler. If it needs more detailed wall transmission properties, use the separate Acoustic Physical Material model; exact-path playback routing is not equivalent to computing acoustic transmission.</p>

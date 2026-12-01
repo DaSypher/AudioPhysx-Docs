@@ -31,6 +31,8 @@ Connect `Out Left` and `Out Right` to the Source outputs. If this is the last pr
 Audition once, then replace the middle recording with a longer clip. The third recording should start only after the new middle clip ends. Test `Stop` separately to distinguish cancellation from natural completion.
 >>>
 
+![Setup Sequence Wave Player — AudioPhysx](../../static/images/graphs/setup-sequence-wave-player.png)
+
 Audition with a deliberately longer recording in the middle and verify that the third sound begins after it, not at a fixed elapsed time. `Play` again restarts the sequence; `Stop` explicitly cancels playback without claiming natural completion.
 
 `Loop Sequence` repeats the complete set after the last playable entry. That can make sense for a repetitive machine pattern, but it is not a held gun trigger or a release phase. `On Finished` is meaningful for a non-looping pass after the final recording has naturally ended. For sustained gunfire with a stop-triggered outro, prefer the specialized Start Loop End Player.

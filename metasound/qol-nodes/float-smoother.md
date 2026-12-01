@@ -31,6 +31,8 @@ Connect `Smoothed` to the chosen compatible control input. This node outputs a F
 Move `Target` while listening for less-stepped changes. Trigger `Snap` when you intentionally need the output to jump to the current value. Do not use this as a replacement for audio-sample filtering.
 >>>
 
+![Setup Float Smoother — AudioPhysx](../../static/images/graphs/setup-float-smoother.png)
+
 Keep your graph simple by using one Smoother before several consumers when they should all respond to the same conditioned value. Avoid creating independent smoothers for the same source unless they genuinely need different time responses.
 
 `Rise (ms)` applies when the target is above the current output; `Fall (ms)` applies when it is below. A zero time in a direction snaps immediately. `Snap` overrides the smoothing state for that block. Because `Smoothed` is block-rate, it should not be used as though it were a full audio-rate oscillating signal.

@@ -31,6 +31,8 @@ Wire the Wave Player `On Finished` to Acoustic Paths `Source Finished`. If this 
 After the authored route works, supply `AP.AcousticRoute.Selected` from the Acoustic Path Blueprint/world helper. Compare open and obstructed positions; check the actual route array first if the sound is unexpectedly muffled.
 >>>
 
+![Setup Acoustic Paths — AudioPhysx](../../static/images/graphs/setup-acoustic-paths.png)
+
 Begin by testing a clear route with near-zero loss and delay, then feed deliberately larger high-band loss and a controlled delay. Listen on headphones to confirm both stereo channels remain independent. Only after the hand-authored test works should you connect the world solver and start debugging barriers or portals.
 
 `Smoothing (ms)` limits sudden audible changes when the selected route updates. `Delay Capacity (ms)` reserves the processor's delay memory **when the operator is created**. The source documents a compact 128 ms default and recommends a larger 1500 ms capacity only where long cinematic travel time is required. Changing the capacity pin while the graph is running does not resize already allocated storage. The route itself uses positive loss values in decibels, and its array order must never be guessed.

@@ -31,6 +31,8 @@ Connect each range-specific `Play` output to its corresponding Wave Player `Play
 Trigger the switch with `Play` at different distances. Observe `Selected Index` and optional `Out of Range` or `Invalid Ranges` outputs when troubleshooting; use the accompanying `Gain` control only if downstream playback/mixing is wired to consume it.
 >>>
 
+![Setup Distance Switch — AudioPhysx](../../static/images/graphs/setup-distance-switch.png)
+
 Trigger at known distances and monitor `Selected Index`. The node provides `Out of Range` and `Invalid Ranges` diagnostic triggers, which help distinguish an intentionally unselected event from a malformed distance configuration.
 
 `Max Distance (cm)` is the global outer cutoff. `Volume` specifies each range's gain multiplier; the corresponding output `Gain` exposes the selected branch's multiplier. The per-range `Play` outputs remain triggers. Since no audio buffers are processed here, there is no `Out Left` or `Out Right` pin to document or connect.

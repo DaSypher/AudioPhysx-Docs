@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-cooldown/">
     <meta property="og:title" content="AP: Trigger Cooldown">
     <meta property="og:description" content="Prevent bursts of nearly simultaneous gameplay events from becoming a wall of repeated sound.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-trigger-cooldown.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Trigger Cooldown">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-cooldown/">
     <meta name="twitter:title" content="AP: Trigger Cooldown">
     <meta name="twitter:description" content="Prevent bursts of nearly simultaneous gameplay events from becoming a wall of repeated sound.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-trigger-cooldown.png">
+    <meta name="twitter:image:alt" content="AP: Trigger Cooldown">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-cooldown.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Send several quick triggers and verify some are rejected during the cooldown. Trigger <code translate="no" v-pre>Reset</code> to clear the cooldown, then test again. The cooldown filters events; it does not modify the waveform.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-trigger-cooldown.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-trigger-cooldown.png" alt="Setup Trigger Cooldown — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1215" height="346" />
+    <figcaption class="caption">Setup Trigger Cooldown — AudioPhysx</figcaption>
+</figure>
 <p>Compare a high-frequency burst with and without the cooldown. The accepted events should remain properly timed; they are not queued to play later after the cooldown has passed.</p>
 <p><code translate="no" v-pre>Cooldown (ms)</code> sets the minimum interval between accepted triggers, with zero intended to pass all events. <code translate="no" v-pre>Remaining (ms)</code> reports the remaining cooldown at the end of an audio block. <code translate="no" v-pre>Reset</code> clears the cooldown state and affects subsequent admission decisions. None of these outputs should be wired to an audio buffer pin: they are control/event signals.</p>
 <p><strong>Practical limitations.</strong> Treat the cooldown as an intentional sound-design constraint, not a workaround for a fundamentally broken collision event producer. Too long a cooldown can make legitimate footsteps or rapid actions disappear. If the event producer is accidentally firing twice because of duplicated animation notifies, correct that first rather than hiding every symptom with a very long lockout.</p>

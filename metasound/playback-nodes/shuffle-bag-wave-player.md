@@ -31,6 +31,8 @@ Connect `Out Left` and `Out Right` to the corresponding outputs of the MetaSound
 Trigger the graph repeatedly and listen for distributed choices. Try `Seed` with a known nonzero value to reproduce a sequence while debugging. Increase `Max Voices` only if simultaneous playback is actually required.
 >>>
 
+![Setup Shuffle Bag Wave Player — AudioPhysx](../../static/images/graphs/setup-shuffle-bag-wave-player.png)
+
 Use `Reset Bag` when you intentionally want to abandon the current selection history, such as after moving to a completely different interaction context. Resetting the bag does not automatically stop existing voices, so the sound that is already audible need not be cut off.
 
 `Seed` controls reproducibility. A fixed, nonzero seed is useful when testing the same sequence repeatedly; the source defines zero as a request for a new random seed. `Pitch Shift (st)` and `Gain (dB)` affect newly started voices, not the weights. `Max Voices` controls simultaneous playback. Rejected selections are reported through `On Rejected` when there is no playable eligible choice or available voice.

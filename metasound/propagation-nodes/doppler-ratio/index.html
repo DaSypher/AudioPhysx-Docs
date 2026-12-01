@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432755011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849432850609">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -24,6 +24,10 @@
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/doppler-ratio/">
     <meta property="og:title" content="AP: Doppler Ratio">
     <meta property="og:description" content="Calculate a pitch multiplier from source and listener motion without rendering audio in the node itself.">
+    <meta property="og:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-doppler-ratio.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AP: Doppler Ratio">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -32,17 +36,19 @@
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/doppler-ratio/">
     <meta name="twitter:title" content="AP: Doppler Ratio">
     <meta name="twitter:description" content="Calculate a pitch multiplier from source and listener motion without rendering audio in the node itself.">
+    <meta name="twitter:image" content="https://DaSypher.github.io/AudioPhysx-Docs/static/images/graphs/setup-doppler-ratio.png">
+    <meta name="twitter:image:alt" content="AP: Doppler Ratio">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/doppler-ratio.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849432755011" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849432850609" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432755011" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849432850609" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +172,10 @@
 <p>Audition a smooth pass-by. If another node or Unreal attenuation already applies Doppler, avoid applying a second full-strength shift.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: site/static/images/graphs/setup-doppler-ratio.png -->
+<figure class="content-center">
+    <img src="../../../static/images/graphs/setup-doppler-ratio.png" alt="Setup Doppler Ratio — AudioPhysx" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1294" height="513" />
+    <figcaption class="caption">Setup Doppler Ratio — AudioPhysx</figcaption>
+</figure>
 <p>Check a stationary case first: the ratio should be near the neutral value. Then test approaching and receding motion and confirm the resulting multiplier changes in the expected direction. Some downstream pitch inputs use semitones rather than ratios, so check the receiving node&#x27;s unit before making the connection.</p>
 <p><code translate="no" v-pre>Pitch Ratio</code> is not an octave/semitone value and is not an audio buffer. The source&#x27;s <code translate="no" v-pre>Speed of Sound (m/s)</code> input defaults to an ordinary air value and sets the scale of the effect. No panning, attenuation, or travel delay is added in this node; it is a small mathematical part of a larger audio graph.</p>
 <p><strong>Practical limitations.</strong> Avoid calculating radial velocity from unsigned speed alone. That would not distinguish an approaching vehicle from one moving away. If you already use Dynamic Propagation for the same sound, applying the resulting ratio as a second pitch effect can exaggerate movement. Prefer one clear Doppler responsibility in the audio chain.</p>

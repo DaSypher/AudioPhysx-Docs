@@ -13,3 +13,5 @@ This documentation uses the **current stereo C++ source** as its contract. An ol
 **Add game integration when the sound needs it.** The Blueprint section explains how to obtain the physical material from a hit, submit a projectile path, and query a selected acoustic route. These calculations are useful, but they should not be made prerequisites for a simple random or layered sound effect.
 
 If something does not play, use the [setup checklist](checklist.md) and [troubleshooting](../support/troubleshooting.md). It is usually faster to isolate one missing Wave Asset or trigger than to adjust ten unrelated DSP settings.
+
+![Node Search — AudioPhysx](../static/images/setup/node-search.png)
