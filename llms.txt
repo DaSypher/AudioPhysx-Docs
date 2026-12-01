@@ -32,7 +32,6 @@
 - [AP: PhysMat Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/physmat-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
 - [AP: Surface Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/surface-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
 - [AP: Flyby Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/flyby-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [Playback: what should play, and when?](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback.md): A convincing sound library needs more than a folder of recordings. It needs a clear decision about when an event begins, whether recordings overlap, how a variation is chosen, and when the audible result should actually end.
 
 ### Acoustics
 

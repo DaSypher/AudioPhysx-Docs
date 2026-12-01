@@ -31,9 +31,6 @@
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/getting-started/checklist/</loc>
   </url>
   <url>
-    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback/</loc>
-  </url>
-  <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/examples/</loc>
   </url>
   <url>
@@ -85,7 +82,7 @@
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/distance-wave-player/</loc>
   </url>
   <url>
-    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/surface-wave-player/</loc>
+    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/acoustic-paths/</loc>
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/blueprint/playback-helpers/</loc>
@@ -97,28 +94,28 @@
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/blueprint/materials-and-settings/</loc>
   </url>
   <url>
+    <loc>https://DaSypher.github.io/AudioPhysx-Docs/examples/randomized-one-shot/</loc>
+  </url>
+  <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/examples/automatic-weapon/</loc>
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/physmat-wave-player/</loc>
   </url>
   <url>
+    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/surface-wave-player/</loc>
+  </url>
+  <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/flyby-wave-player/</loc>
   </url>
   <url>
-    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/acoustic-paths/</loc>
-  </url>
-  <url>
-    <loc>https://DaSypher.github.io/AudioPhysx-Docs/examples/randomized-one-shot/</loc>
+    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/material-transmission/</loc>
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/examples/random-sequence/</loc>
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/examples/projectile-flyby/</loc>
-  </url>
-  <url>
-    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/material-transmission/</loc>
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/source-directivity/</loc>
