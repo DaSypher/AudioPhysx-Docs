@@ -1,8 +1,8 @@
-input: docs
+input: site
 output: .retype
 url: DaSypher.github.io/AudioPhysx-Docs/
 branding:
   title: AudioPhysx
-  label: Docs
+  label: Site
 footer:
   copyright: "&copy; 2026 DaSypher. All rights reserved."
