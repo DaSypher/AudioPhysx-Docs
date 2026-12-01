@@ -1,3 +1,4 @@
+
 name: Publish AudioPhysx Docs
 
 on:
@@ -8,17 +9,29 @@ on:
 
 jobs:
   publish:
+    name: Build and Deploy Documentation
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
 
     steps:
-      - uses: actions/checkout@v6
+      # 1. Checkout the documentation repository
+      - name: Checkout Repository
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
-      - uses: retypeapp/action-build@latest
+      # 2. Automatically insert uploaded screenshots
+      - name: Activate AudioPhysx Screenshots
+        run: python3 scripts/activate_screenshots.py
 
-      - uses: retypeapp/action-github-pages@latest
+      # 3. Build the Retype documentation website
+      - name: Build Retype Documentation
+        uses: retypeapp/action-build@latest
+
+      # 4. Publish the website to GitHub Pages
+      - name: Deploy to GitHub Pages
+        uses: retypeapp/action-github-pages@latest
         with:
           update-branch: true
