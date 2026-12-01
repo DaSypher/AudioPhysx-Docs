@@ -1,11 +1,8 @@
 # AP: Flyby Wave Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
-
 Turn a near-miss calculation into an audible projectile whizz, with an optional ballistic-crack layer.
 
-## Understanding the behaviour
-
+## How it works
 Flyby Wave Player handles **playback**, while a separate Blueprint/world subsystem evaluates the projectile path. The node chooses a whizz recording from `Whizz Waves`, and can additionally select a `Crack Waves` recording when the supplied shock condition requests it. `Distance (m)`, `Speed (m/s)`, `Intensity`, `Speed of Sound (m/s)` and `Shock` describe the result of the path calculation rather than controlling a generic random one-shot.
 
 The chosen recordings render into independent Left and Right output channels. The final Source can still be spatialized by Unreal, and the game-side subsystem can schedule the sound near the closest approach. This division keeps world geometry and projectile event logic off MetaSound's real-time audio thread.
@@ -14,7 +11,7 @@ A fast projectile passing just beside the listener should sound noticeably diffe
 
 This is useful with hitscan weapons as well as moving projectiles submitting successive path segments. You do not have to build a custom Chaos rigid-body simulation merely to evaluate a near miss.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Connect the Source `On Play` to `Play`, wire `Out Left` and `Out Right` to the S
 >>> 5. Verify manual playback before Blueprint
 Audition one close and one distant set of parameters, then test `Shock = 0` and `Shock = 1`. Once the local graph works, expose the exact `AP.Flyby.*` inputs and follow the separate Blueprint path walkthrough.
 >>>
-
-**After the basic setup:** Create a stereo Source with the Flyby player and supply several whizz variations, optionally adding crack variations. Connect `Out Left` and `Out Right` to the stereo Source and link `On Finished` appropriately. To use the managed Blueprint helper, expose the five Float inputs with the exact `AP.Flyby.*` names given in the Blueprint integration guide, and connect each to its corresponding player control.
 
 First audition with manually supplied values, then call `AP: Play Projectile Flyby` from gameplay using a path start, path end, speed in metres per second and audible radius in metres. The Boolean acceptance result tells you whether the event was scheduled, not necessarily whether audio has reached the listener yet.
 

@@ -1,11 +1,8 @@
 # AP: Early Reflections
 
-**AudioPhysx / Acoustics** · Unreal Engine 5.8.4 development source
-
 Add short, synthetic reflection taps that suggest nearby boundaries without running a full room simulation.
 
-## Understanding the behaviour
-
+## How it works
 Early reflections are some of the first distinct returns you hear after a short sound strikes surfaces in a space. A hand clap in a small room has a different initial tail from the same clap outdoors. This node creates a compact group of synthetic delayed reflections from a room-size estimate, sound speed and damping settings, mixing them with the dry stereo signal.
 
 The reflected channels have independent state. This matters because a stereo recording can contain meaningful differences that should survive an effect, even though the same approximate room settings are applied to both sides. The node is **not** tracing the precise room geometry or generating an impulse response from your level. It deliberately offers a fast, editable suggestion of near-field reflections.
@@ -14,7 +11,7 @@ Try a dry finger snap, short metal hit or rifle report. Increase the Wet Level g
 
 If your game already uses a global late reverb, early reflections can complement it—provided the timing and balance are intentional. Two sets of strong reflections from separate systems can sound unnaturally busy.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Connect the player’s `On Finished` to `Source Finished` on Early Reflections. 
 >>> 5. Listen for timing and tone
 Use the same impact while changing `Room Size (m)` and `HF Damping`. Listen for short room taps and a natural decay; the node does not trace the actual walls of your level.
 >>>
-
-**After the basic setup:** Connect stereo audio to `In Left` and `In Right`, and feed the upstream Wave Player's `On Finished` into `Source Finished`. Then connect the resulting stereo output to the Source and use this node's `On Finished` when it represents the last audible stage in the graph. The completion routing ensures the Source can remain alive long enough to render the reflection taps after the dry recording ends.
 
 Begin with a short sample and a relatively low Wet Level. Move Room Size and HF Damping one control at a time. If you start with a complex ambient recording, it can be difficult to tell whether the node's taps are contributing anything meaningful.
 

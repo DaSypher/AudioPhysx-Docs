@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>AP: Distance Wave Player</title>
     <meta name="title" content="AP: Distance Wave Player">
-    <meta name="description" content="AudioPhysx / Playback · Unreal Engine 5.8.4 development source">
+    <meta name="description" content="Choose a different recorded perspective at different distances, rather than relying on volume attenuation alone.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/distance-wave-player/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/distance-wave-player/">
     <meta property="og:title" content="AP: Distance Wave Player">
-    <meta property="og:description" content="AudioPhysx / Playback · Unreal Engine 5.8.4 development source">
+    <meta property="og:description" content="Choose a different recorded perspective at different distances, rather than relying on volume attenuation alone.">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -31,18 +31,18 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/distance-wave-player/">
     <meta name="twitter:title" content="AP: Distance Wave Player">
-    <meta name="twitter:description" content="AudioPhysx / Playback · Unreal Engine 5.8.4 development source">
+    <meta name="twitter:description" content="Choose a different recorded perspective at different distances, rather than relying on volume attenuation alone.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/distance-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -135,15 +135,14 @@
 
                 <!-- Page content  -->
 <h1 id="ap-distance-wave-player">AP: Distance Wave Player</h1>
-<p><strong>AudioPhysx / Playback</strong> · Unreal Engine 5.8.4 development source</p>
 <p>Choose a different recorded perspective at different distances, rather than relying on volume attenuation alone.</p>
-<!-- IMAGE SLOT: docs/static/images/nodes/node-distance-wave-player.png -->
-<h2 id="understanding-the-behaviour">Understanding the behaviour</h2>
+<h2 id="how-it-works">How it works</h2>
 <p>A gunshot ten metres away often needs different recorded content from one heard several hundred metres away. Distance Wave Player evaluates <code translate="no" v-pre>Distance (cm)</code> when <code translate="no" v-pre>Play</code> arrives and uses the configured distance range to select a recording. Each expandable range has a start distance, a Wave Asset Array, and a volume setting. This lets the same gameplay event choose a near, medium or far recording without building a separate switch network for each sound.</p>
 <p>The decision is made when playback starts. The player is not designed to continuously crossfade a recording that has already begun as the listener crosses a range boundary. Once accepted, the selected sound plays with its latched range gain and retains two audio output channels.</p>
+<!-- IMAGE SLOT: site/static/images/nodes/node-distance-wave-player.png -->
 <p>A useful application is a rifle report with separate close mechanical detail and distant tails. At short range, you may emphasize the muzzle report; farther away, you may want the environmental tail and less close-microphone detail. The node selects the appropriate authored material when the sound fires, while Unreal attenuation can continue to manage overall distance level and source spatialization.</p>
 <p>For a repeatable test, move the listener between two fixed distances and trigger the sound at each location. You should hear a different recording pool, not just a quieter version of the same one.</p>
-<h2 id="build-the-sound--step-by-step">Build the sound — step by step</h2>
+<h2 id="build-it-in-metasound">Build it in MetaSound</h2>
 <p>The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.</p>
 <doc-steps>
    <doc-step id="make-a-test-source-with-a-distance-input" step-number="1">
@@ -167,8 +166,7 @@
 <p>Set a close distance and trigger the sound, then try a far distance and trigger again. The selected sample should change according to the band. A change in distance does not automatically crossfade a recording already playing.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: docs/static/images/graphs/setup-distance-wave-player.png -->
-<p><strong>After the basic setup:</strong> Configure the dynamic distance ranges in ascending order of <code translate="no" v-pre>Start Distance (cm)</code>, then assign one or more recordings to each <code translate="no" v-pre>Waves</code> array. Supply the listener-source separation to <code translate="no" v-pre>Distance (cm)</code> and connect <code translate="no" v-pre>Play</code> and the two stereo outputs. Set <code translate="no" v-pre>Max Distance (cm)</code> deliberately; it is a hard cutoff evaluated when a new sound is requested, not an automatic fade applied to all currently playing voices.</p>
+<!-- IMAGE SLOT: site/static/images/graphs/setup-distance-wave-player.png -->
 <p>Use <code translate="no" v-pre>No Immediate Repeat</code> when several takes exist in a range. Trigger the player in a test level with a known numerical distance before integrating any automatic listener-distance calculation.</p>
 <p><code translate="no" v-pre>Volume</code> in a range is a <strong>linear</strong> playback multiplier, not a decibel value. This matters when you match the apparent loudness of near and far captures. <code translate="no" v-pre>Max Voices</code> determines permitted overlap, and <code translate="no" v-pre>On Finished</code> fires when the final naturally playing voice completes. There is no inherent acoustic air-absorption or Doppler calculation in the selection logic; those are separate responsibilities.</p>
 <p><strong>Practical limitations.</strong> Keep the boundaries meaningful and avoid excessive ranges with recordings that are nearly identical. A hard change between badly matched pools can be obvious during repeated action at a range boundary. Source location and built-in Unreal attenuation still need to be configured correctly. For simple trigger branching without an integrated Wave Player, <a href="../../qol-nodes/distance-switch/">Distance Switch</a> is a lighter control-flow tool.</p>
@@ -207,7 +205,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">AP: Start Loop End Player</span>
+                                <span class="block mt-1">Start Loop End Player</span>
                             </span>
                         </a>
                     </div>
@@ -216,7 +214,7 @@
                         <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../metasound/playback-nodes/physmat-wave-player/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
-                                <span class="block mt-1">AP: Phys​Mat Wave Player</span>
+                                <span class="block mt-1">Phys​Mat Wave Player</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>
@@ -260,6 +258,6 @@
 
     <div id="retype-overlay-target"></div>
 
-        <script data-cfasync="false">window.__DOCS__ = { "title": "AP: Distance Wave Player", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/metasound/playback-nodes/distance-wave-player.md" }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Distance Wave Player", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/metasound/playback-nodes/distance-wave-player.md" }</script>
 </body>
 </html>

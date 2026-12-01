@@ -1,11 +1,8 @@
 # AP: Distance Delay
 
-**AudioPhysx / Propagation** · Unreal Engine 5.8.4 development source
-
 Delay a sound by its estimated travel time across an authored source-to-listener distance.
 
-## Understanding the behaviour
-
+## How it works
 Sound travels through air at a finite speed. The Distance Delay node converts `Distance (cm)` and `Speed of Sound (m/s)` into a delay and passes the stereo input through buffered output. Unlike a free-running moving-source simulation, it supports an explicit `Relatch` trigger: you can capture a new travel time for an event rather than continuously scrubbing the buffer as the source moves.
 
 Both audio channels have their own delay history. This preserves a stereo recording's internal differences instead of applying an early mono sum. The delay length is common to Left and Right, because the node models one general source-listener separation rather than calculating a different physical path for each ear.
@@ -14,7 +11,7 @@ A distant explosion is a classic example. The visual flash is visible almost imm
 
 This is an audio-propagation control, not an attenuation or room model. A real distant explosion may also need appropriate recording perspective, air absorption and environmental effects.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Choose `Max Delay (s)` large enough for your scenario before the graph starts. T
 >>> 5. Compare delayed and direct events
 Audition the original impact and the delayed one from a greater distance. Avoid adding a second manual delay elsewhere without accounting for the combined result.
 >>>
-
-**After the basic setup:** Create a stereo MetaSound Source, feed a Wave Player's Left and Right outputs into the Distance Delay inputs, and supply a distance in Unreal centimetres and sound speed in metres per second. Choose `Max Delay (s)` large enough for the most distant audible source you intend to represent. When the event's location is known, trigger `Relatch` to calculate the delay and discard any older pending tail according to the documented behaviour.
 
 Compare a short sample at a near distance with the same sample at a much greater distance. Listen for increased arrival time, not pitch change. Keep the Source alive until delayed audio has finished; the node itself does not supply a separate `On Finished` trigger.
 

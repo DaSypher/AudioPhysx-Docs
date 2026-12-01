@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>AP: Distance Delay</title>
     <meta name="title" content="AP: Distance Delay">
-    <meta name="description" content="AudioPhysx / Propagation · Unreal Engine 5.8.4 development source">
+    <meta name="description" content="Delay a sound by its estimated travel time across an authored source-to-listener distance.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/distance-delay/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/distance-delay/">
     <meta property="og:title" content="AP: Distance Delay">
-    <meta property="og:description" content="AudioPhysx / Propagation · Unreal Engine 5.8.4 development source">
+    <meta property="og:description" content="Delay a sound by its estimated travel time across an authored source-to-listener distance.">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -31,18 +31,18 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/distance-delay/">
     <meta name="twitter:title" content="AP: Distance Delay">
-    <meta name="twitter:description" content="AudioPhysx / Propagation · Unreal Engine 5.8.4 development source">
+    <meta name="twitter:description" content="Delay a sound by its estimated travel time across an authored source-to-listener distance.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/distance-delay.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -135,15 +135,14 @@
 
                 <!-- Page content  -->
 <h1 id="ap-distance-delay">AP: Distance Delay</h1>
-<p><strong>AudioPhysx / Propagation</strong> · Unreal Engine 5.8.4 development source</p>
 <p>Delay a sound by its estimated travel time across an authored source-to-listener distance.</p>
-<!-- IMAGE SLOT: docs/static/images/nodes/node-distance-delay.png -->
-<h2 id="understanding-the-behaviour">Understanding the behaviour</h2>
+<h2 id="how-it-works">How it works</h2>
 <p>Sound travels through air at a finite speed. The Distance Delay node converts <code translate="no" v-pre>Distance (cm)</code> and <code translate="no" v-pre>Speed of Sound (m/s)</code> into a delay and passes the stereo input through buffered output. Unlike a free-running moving-source simulation, it supports an explicit <code translate="no" v-pre>Relatch</code> trigger: you can capture a new travel time for an event rather than continuously scrubbing the buffer as the source moves.</p>
 <p>Both audio channels have their own delay history. This preserves a stereo recording&#x27;s internal differences instead of applying an early mono sum. The delay length is common to Left and Right, because the node models one general source-listener separation rather than calculating a different physical path for each ear.</p>
+<!-- IMAGE SLOT: site/static/images/nodes/node-distance-delay.png -->
 <p>A distant explosion is a classic example. The visual flash is visible almost immediately, but the sound arrives noticeably later. If the game already knows the distance at the moment of the event, you can latch that value and allow the recording to travel through the buffer. A larger distance should produce a longer wait, without requiring you to write a Blueprint Delay node whose duration you maintain separately.</p>
 <p>This is an audio-propagation control, not an attenuation or room model. A real distant explosion may also need appropriate recording perspective, air absorption and environmental effects.</p>
-<h2 id="build-the-sound--step-by-step">Build the sound — step by step</h2>
+<h2 id="build-it-in-metasound">Build it in MetaSound</h2>
 <p>The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.</p>
 <doc-steps>
    <doc-step id="prepare-a-stereo-sound-and-delay-processor" step-number="1">
@@ -167,8 +166,7 @@
 <p>Audition the original impact and the delayed one from a greater distance. Avoid adding a second manual delay elsewhere without accounting for the combined result.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: docs/static/images/graphs/setup-distance-delay.png -->
-<p><strong>After the basic setup:</strong> Create a stereo MetaSound Source, feed a Wave Player&#x27;s Left and Right outputs into the Distance Delay inputs, and supply a distance in Unreal centimetres and sound speed in metres per second. Choose <code translate="no" v-pre>Max Delay (s)</code> large enough for the most distant audible source you intend to represent. When the event&#x27;s location is known, trigger <code translate="no" v-pre>Relatch</code> to calculate the delay and discard any older pending tail according to the documented behaviour.</p>
+<!-- IMAGE SLOT: site/static/images/graphs/setup-distance-delay.png -->
 <p>Compare a short sample at a near distance with the same sample at a much greater distance. Listen for increased arrival time, not pitch change. Keep the Source alive until delayed audio has finished; the node itself does not supply a separate <code translate="no" v-pre>On Finished</code> trigger.</p>
 <p><code translate="no" v-pre>Max Delay (s)</code> is a <strong>capacity allocation</strong> made when the operator is constructed; increasing it consumes additional memory for each instance. <code translate="no" v-pre>Relatch</code> recalculates the current propagation delay and clears a previous pending tail rather than mixing two unrelated event histories. The node is intended for a captured distance, so use Dynamic Propagation when the sound path should evolve continuously during playback.</p>
 <p><strong>Practical limitations.</strong> Unreal distances are normally in centimetres; sound speed here is explicitly metres per second. Incorrect conversion can create a delay off by a factor of 100. Be mindful of total time when a Wave Player, an acoustic path processor and a manually delayed gameplay event are all present; applying the same travel delay several times can make the result unrealistically late.</p>
@@ -203,7 +201,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">AP: Early Reflections</span>
+                                <span class="block mt-1">Early Reflections</span>
                             </span>
                         </a>
                     </div>
@@ -212,7 +210,7 @@
                         <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../metasound/propagation-nodes/dynamic-propagation/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
-                                <span class="block mt-1">AP: Dynamic Propagation</span>
+                                <span class="block mt-1">Dynamic Propagation</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>
@@ -256,6 +254,6 @@
 
     <div id="retype-overlay-target"></div>
 
-        <script data-cfasync="false">window.__DOCS__ = { "title": "AP: Distance Delay", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/metasound/propagation-nodes/distance-delay.md" }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Distance Delay", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/metasound/propagation-nodes/distance-delay.md" }</script>
 </body>
 </html>

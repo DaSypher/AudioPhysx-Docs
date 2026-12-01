@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -137,11 +137,11 @@
 <h1 id="acoustic-materials-thickness-and-performance-settings">Acoustic materials, thickness and performance settings</h1>
 <p>An Acoustic Physical Material describes the model you want AudioPhysx to use for a surface&#x27;s sound-transmission behaviour. The current <code translate="no" v-pre>UAPAcousticPhysicalMaterial</code> derives from Unreal&#x27;s Physical Material and adds acoustic parameters such as density, longitudinal sound speed, internal damping, transmission loss, reference thickness, absorption and scattering. It is an authorable model, <strong>not a laboratory measurement automatically extracted from your mesh</strong>.</p>
 <p>When enabled, the material can use an authored low/mid/high transmission-loss description or an approximate mass-law approach. Authored losses are useful when a sound designer knows the listening result they want and wants reproducible control. The alternative model uses material-related values to derive an estimate. Either approach must be judged by what the gameplay geometry and audio routing actually supply; a heavy-looking object with the wrong collision or missing material assignment may contribute no meaningful acoustic data.</p>
-<!-- IMAGE SLOT: docs/static/images/settings/acoustic-material-inspector.png -->
+<!-- IMAGE SLOT: site/static/images/settings/acoustic-material-inspector.png -->
 <h2 id="set-up-the-model-in-stages">Set up the model in stages</h2>
 <p>First make sure a trace identifies the intended primitive or Physical Material. Then assign an Acoustic Barrier component or supported acoustic material configuration. Start with an easily heard contrast between a clear and blocked source, using reasonable thickness and a clear three-band loss difference. Once the result works, refine density, damping, reference thickness and any optional scattering or absorption data that the chosen processing path actually uses.</p>
 <p><strong><code translate="no" v-pre>UAPAudioSettings</code></strong> contains environment values, surface routes and performance limits. The current source exposes emitter updates per tick, obstruction traces per tick, scheduled acoustic-ray budgets, query refresh intervals, maximum barrier layers, thickness measurement controls and optional around-obstacle paths. These settings exist because acoustic world queries must remain predictable as the number of active emitters increases.</p>
-<!-- IMAGE SLOT: docs/static/images/settings/project-settings-audiophysx.png -->
+<!-- IMAGE SLOT: site/static/images/settings/project-settings-audiophysx.png -->
 <p>A final important setting concerns <strong>Surface Audio routes</strong>. <code translate="no" v-pre>AP: Surface Wave Player</code> can generate input pins from the configured enabled surfaces. Changes to that list can affect existing graph interfaces, so back up and review affected MetaSound assets before assuming a new surface configuration will be harmless. The stereo upgrade is another independent interface change: reconnect both channel outputs in migrated graphs, and verify saved graphs before publishing the plugin to customers.</p>
 
                 

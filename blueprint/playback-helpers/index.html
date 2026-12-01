@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -141,7 +141,7 @@
 <h2 id="persistent-sources-and-environment">Persistent sources and environment</h2>
 <p>For sounds that continue playing as the world changes, <strong><code translate="no" v-pre>AP: Register Audio Component</code></strong> can associate an existing <code translate="no" v-pre>UAudioComponent</code> with managed AudioPhysx parameter updates, optionally enabling obstruction tracing. When the source is no longer relevant, <strong><code translate="no" v-pre>AP: Unregister Audio Component</code></strong> removes that registration. Use component lifetime deliberately rather than leaving an unlimited number of emitters active in an otherwise quiet scene.</p>
 <p>The separate <strong><code translate="no" v-pre>AP: Set World Environment</code></strong> operation supplies temperature, humidity and pressure to the AudioPhysx world environment. These values can influence appropriate acoustic calculations, but setting them does not automatically make every sound in the project change. Only nodes and registered systems that use those parameters can render a corresponding audible difference.</p>
-<!-- IMAGE SLOT: docs/static/images/blueprint/bp-play-physical-sound.png -->
+<!-- IMAGE SLOT: site/static/images/blueprint/bp-play-physical-sound.png -->
 <p>A useful first test is to create a known-good stereo MetaSound with one Random Wave Player, call Play Physical Sound at a visible world location, and confirm that you hear it as expected. Test that baseline before turning on any obstruction or propagation processing. If the sound fails only after adding acoustic queries, you have narrowed the problem to the additional data rather than decoding, module loading or the basic sound asset.</p>
 
                 

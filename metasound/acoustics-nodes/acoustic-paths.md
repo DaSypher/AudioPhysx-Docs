@@ -1,11 +1,8 @@
 # AP: Acoustic Paths
 
-**AudioPhysx / Acoustics** · Unreal Engine 5.8.4 development source
-
 Render the single acoustic route selected by the world solver, including travel delay and frequency-dependent loss, without creating duplicate sound copies.
 
-## Understanding the behaviour
-
+## How it works
 The Acoustic Paths node receives stereo audio and a compact `Selected Route` Float Array. That array contains four values in a strict order: **delay in milliseconds, low-band loss in decibels, mid-band loss, and high-band loss**. It is normally supplied by the AudioPhysx game-thread path system through `AP.AcousticRoute.Selected`. The solver decides which route is appropriate; this MetaSound node turns that selected route into audible delay and spectral reduction.
 
 The distinction between **direct** and **around-obstacle** sound matters. When an opening provides a better path, the system can prefer that route over heavily transmitted sound through a barrier. The current audio node applies one selected route rather than playing two simultaneous copies of the source. Separate channel histories preserve differences between Left and Right while the same route data controls their acoustic treatment.
@@ -14,7 +11,7 @@ Imagine a radio playing behind a heavy wall with an open doorway nearby. A direc
 
 This approach is particularly effective when the sound designer wants perceptual plausibility without asking the audio renderer to perform geometry queries. The world solver works on a scheduled game-thread budget; the MetaSound processor simply receives already calculated values.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Wire the Wave Player `On Finished` to Acoustic Paths `Source Finished`. If this 
 >>> 5. Test world-driven routing second
 After the authored route works, supply `AP.AcousticRoute.Selected` from the Acoustic Path Blueprint/world helper. Compare open and obstructed positions; check the actual route array first if the sound is unexpectedly muffled.
 >>>
-
-**After the basic setup:** Connect your stereo player outputs to `In Left` and `In Right`. Supply the compact `Selected Route` array from the relevant acoustic interface or Blueprint-managed source. Pass the player's `On Finished` into `Source Finished` rather than ending the MetaSound Source immediately, and use the Acoustic Paths node's `On Finished` output for final completion when its delayed tail is the last thing audible.
 
 Begin by testing a clear route with near-zero loss and delay, then feed deliberately larger high-band loss and a controlled delay. Listen on headphones to confirm both stereo channels remain independent. Only after the hand-authored test works should you connect the world solver and start debugging barriers or portals.
 

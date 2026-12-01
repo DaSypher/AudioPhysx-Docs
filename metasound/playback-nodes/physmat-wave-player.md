@@ -1,11 +1,8 @@
 # AP: PhysMat Wave Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
-
 Choose impact or interaction recordings using the exact Physical Material asset involved in the event.
 
-## Understanding the behaviour
-
+## How it works
 Physical Materials can distinguish surfaces more precisely than a broad surface category. PhysMat Wave Player accepts a string path identifying the hit Physical Material and compares it to the configured route entries. When it finds a match, it selects from the associated Wave Asset Array; otherwise, it can use `Default Waves`. This is a sound-selection mechanism, not a world trace. Your gameplay or Blueprint system is responsible for obtaining the correct hit result and material identity.
 
 The node now renders its selected recording in stereo. That means a stereo-captured surface impact can preserve channel differences through the player, even if you later choose to downmix it for a mono, spatialized world emitter.
@@ -14,7 +11,7 @@ Suppose two metal objects share the game's general metal category: a thin sheet 
 
 A reasonable fallback is important in a large project. New levels and assets may introduce materials that were never explicitly mapped; supplying `Default Waves` prevents those legitimate interactions from becoming silent.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Feed the exact material path into `Hit PhysMat Path` and send an event to `Play`
 >>> 5. Test one match and one mismatch
 Try a configured material, then an unknown path. Confirm the sound selection matches your route configuration or falls back correctly. Paths are not the same thing as a surface-type integer.
 >>>
-
-**After the basic setup:** Set up the material route configuration with the exact Physical Material asset paths and corresponding arrays. In your gameplay logic, obtain the Physical Material from the trace or hit information and supply its asset path as `Hit PhysMat Path`. Then trigger `Play` and connect `Out Left`/`Out Right` to the Source. Use one known matching material and one deliberately unmapped material in your first test.
 
 The route entries have their own `Volume` values. The default pool has `Default Volume`, so you can balance the fallback separately. `Max Voices` and `No Immediate Repeat` make frequent footstep or impact requests more manageable.
 

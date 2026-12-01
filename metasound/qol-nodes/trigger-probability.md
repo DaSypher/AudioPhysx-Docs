@@ -1,11 +1,8 @@
 # AP: Trigger Probability
 
-**AudioPhysx / QoL** · Unreal Engine 5.8.4 development source
-
 Make optional sound details happen occasionally rather than on every gameplay event.
 
-## Understanding the behaviour
-
+## How it works
 A probability gate makes one decision for each trigger presented to `In`. A `Probability` of 0 rejects everything; a value of 1 allows everything; values between represent a chance for each event. `On Passed` and `On Rejected` preserve the event as a trigger rather than converting it into audio. The `Last Roll` Float lets you see the most recent random value used by the decision process.
 
 This control-only design is deliberate. It is independent of whether your eventual Wave Player produces stereo or mono output. You can place Trigger Probability before a complex stereo layered effect just as easily as before a simple one-shot player.
@@ -14,7 +11,7 @@ Consider adding occasional fabric rustling to a character's movement. A rustle o
 
 Randomness is not the same as a guaranteed schedule. A 25% chance does not mean exactly one event every four triggers, and long runs without a pass are possible.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Connect `On Passed` to the Wave Player `Play`. Route its stereo outputs to the S
 >>> 5. Listen over many events
 Trigger repeatedly. Expect occasional playback, not an exact one-in-four schedule. `On Rejected` and `Last Roll` can help explain why an individual event did not play.
 >>>
-
-**After the basic setup:** Insert the node between the gameplay trigger and the optional sound. Supply `Probability`, then route `On Passed` to the target player's Play input. Use `On Rejected` only if the graph needs to react or if you want to debug how often the optional detail is being suppressed. A fixed `Seed` is helpful for reproducible test sessions, while `ReSeed` restarts the random sequence.
 
 Test the extremes first: zero probability should never pass a trigger, and one should always pass. Only then choose an intermediate value appropriate to the desired density.
 

@@ -1,11 +1,8 @@
 # AP: Random Wave Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
-
 A reliable starting point for any event that should sound familiar without replaying precisely the same recording every time.
 
-## Understanding the behaviour
-
+## How it works
 The Random Wave Player takes a collection of Wave Assets and makes a selection whenever `Play` is triggered. Once the selection is accepted, that recording plays through the node's stereo output. Unlike a graph built from separate random-number, asset-switch and Wave Player elements, selection and concurrent playback are handled together. The node also exposes whether a requested start was rejected, which is useful when you are debugging empty arrays or reaching a voice limit.
 
 Stereo matters particularly if the source recording contains actual left/right differences. The player now mixes its active voices into independent `Out Left` and `Out Right` buffers, rather than collapsing recordings to a single channel. If this is a tightly positioned 3D footstep, you may still choose to downmix at the end of the graph; the point is that no early stage forces you to discard stereo material.
@@ -14,7 +11,7 @@ Consider a character handling a set of loose metal objects. You might have six r
 
 A collection of recordings should sound like a family. Random selection does not automatically equalize their loudness or remove poorly trimmed silence. Prepare the Wave Assets so the listener notices physical variation rather than inconsistent editing.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Connect `Out Left` to the Source left output and `Out Right` to its right output
 >>> 5. Audition and check the result
 Play the Source several times and check `Selected Index` if you are debugging which take was chosen. Rapidly retrigger to confirm your chosen voice limit is appropriate. `On Rejected` is a useful signal when nothing can play.
 >>>
-
-**After the basic setup:** Create a stereo MetaSound Source and add `AP: Random Wave Player`. Supply several recordings to `Waves`, connect `On Play` or your own event to `Play`, and connect `Out Left` and `Out Right` to the corresponding Source outputs. Begin with a modest `Max Voices` setting, trigger the node repeatedly, and listen for overlap. If the Source is intentionally mono, route the two outputs into `AP: Stereo to Mono` first.
 
 When `No Immediate Repeat` is enabled, the node attempts to avoid selecting the previous recording when there is more than one valid option. `Selected Index` makes it easy to confirm that selection is working even when the recordings happen to sound similar.
 

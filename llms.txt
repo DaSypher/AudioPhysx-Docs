@@ -1,8 +1,8 @@
-﻿# AudioPhysx — audio that reacts to the world
+﻿# AudioPhysx
 
 > A MetaSound and Blueprint toolkit for responsive, carefully designed Unreal Engine audio. AudioPhysx brings together flexible sample players, physically
 
-- [AudioPhysx — audio that reacts to the world](https://DaSypher.github.io/AudioPhysx-Docs/readme.md): AudioPhysx — audio that reacts to the world
+- [AudioPhysx](https://DaSypher.github.io/AudioPhysx-Docs/readme.md): AudioPhysx
 - [Getting started with AudioPhysx](https://DaSypher.github.io/AudioPhysx-Docs/getting-started/readme.md): The fastest way to understand AudioPhysx is to make one sound work end to end before building a complicated acoustic system. You can begin with an ordinary imported recording, one trigger and a stereo MetaSound Source.
 - [The AudioPhysx MetaSound library](https://DaSypher.github.io/AudioPhysx-Docs/metasound/readme.md): The current native source contains 24 nodes. They are divided by the job they perform rather than the feature that first inspired them: ten Wave Players
 - [Bringing game-world information into audio](https://DaSypher.github.io/AudioPhysx-Docs/blueprint/readme.md): MetaSound processes audio and audio-rate events, but it does not automatically know where a projectile travelled, what wall is between a source and listener, or which Physical Material was returned by a collision query.
@@ -22,46 +22,44 @@
 
 ### Playback
 
-- [AP: Random Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [AP: Shuffle-Bag Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/shuffle-bag-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [AP: Sequence Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/sequence-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [AP: Random Sequence Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-sequence-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [AP: Layered Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/layered-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [AP: Start Loop End Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/start-loop-end.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [AP: Distance Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/distance-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [AP: PhysMat Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/physmat-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [AP: Surface Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/surface-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
-- [AP: Flyby Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/flyby-wave-player.md): AudioPhysx / Playback · Unreal Engine 5.8.4 development source
+- [AP: Random Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player.md): A reliable starting point for any event that should sound familiar without replaying precisely the same recording every time.
+- [AP: Shuffle-Bag Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/shuffle-bag-wave-player.md): Variation selection that deliberately uses a bag of eligible recordings instead of always making an unrestricted random choice.
+- [AP: Sequence Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/sequence-wave-player.md): Play several recordings one after another, using the recordings themselves to determine when each step should advance.
+- [AP: Random Sequence Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-sequence-wave-player.md): A predictable beginning, middle and end—but with fresh recording choices inside every stage.
+- [AP: Layered Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/layered-wave-player.md): Combine several recordings into a single composite sound while controlling the level, pitch and onset of each layer.
+- [AP: Start Loop End Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/start-loop-end.md): One sound can have a meaningful start, a repeating body, and a release that only plays when the action ends.
+- [AP: Distance Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/distance-wave-player.md): Choose a different recorded perspective at different distances, rather than relying on volume attenuation alone.
+- [AP: PhysMat Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/physmat-wave-player.md): Choose impact or interaction recordings using the exact Physical Material asset involved in the event.
+- [AP: Surface Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/surface-wave-player.md): Use Unreal physical surface types to select footstep, impact or interaction variations through one MetaSound player.
+- [AP: Flyby Wave Player](https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/flyby-wave-player.md): Turn a near-miss calculation into an audible projectile whizz, with an optional ballistic-crack layer.
 
 ### Acoustics
 
-- [AP: Acoustic Paths](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/acoustic-paths.md): AudioPhysx / Acoustics · Unreal Engine 5.8.4 development source
-- [AP: Material Transmission](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/material-transmission.md): AudioPhysx / Acoustics · Unreal Engine 5.8.4 development source
-- [AP: Source Directivity](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/source-directivity.md): AudioPhysx / Acoustics · Unreal Engine 5.8.4 development source
-- [AP: Impact Dynamics](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/impact-dynamics.md): AudioPhysx / Acoustics · Unreal Engine 5.8.4 development source
-- [AP: Early Reflections](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/early-reflections.md): AudioPhysx / Acoustics · Unreal Engine 5.8.4 development source
+- [AP: Acoustic Paths](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/acoustic-paths.md): Render the single acoustic route selected by the world solver, including travel delay and frequency-dependent loss, without creating duplicate sound copies.
+- [AP: Material Transmission](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/material-transmission.md): Give an obstructed sound a believable tonal change rather than making it merely quieter.
+- [AP: Source Directivity](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/source-directivity.md): Make the source sound different when the listener stands in front of it, beside it, or behind it.
+- [AP: Impact Dynamics](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/impact-dynamics.md): Use one impact recording more expressively by changing its attack and colour according to how hard the impact was.
+- [AP: Early Reflections](https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/early-reflections.md): Add short, synthetic reflection taps that suggest nearby boundaries without running a full room simulation.
 
 ### Propagation
 
-- [AP: Distance Delay](https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/distance-delay.md): AudioPhysx / Propagation · Unreal Engine 5.8.4 development source
-- [AP: Dynamic Propagation](https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/dynamic-propagation.md): AudioPhysx / Propagation · Unreal Engine 5.8.4 development source
-- [AP: Doppler Ratio](https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/doppler-ratio.md): AudioPhysx / Propagation · Unreal Engine 5.8.4 development source
-- [AP: Atmosphere Absorption](https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/atmosphere-absorption.md): AudioPhysx / Propagation · Unreal Engine 5.8.4 development source
+- [AP: Distance Delay](https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/distance-delay.md): Delay a sound by its estimated travel time across an authored source-to-listener distance.
+- [AP: Dynamic Propagation](https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/dynamic-propagation.md): Model changing sound travel time from a moving source, with bounded pitch-like effects and protection against sudden position jumps.
+- [AP: Doppler Ratio](https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/doppler-ratio.md): Calculate a pitch multiplier from source and listener motion without rendering audio in the node itself.
+- [AP: Atmosphere Absorption](https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/atmosphere-absorption.md): Make distant audio gradually lose some of its high-frequency definition as it travels through air.
 
 ### QoL
 
-- [AP: Float Smoother](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/float-smoother.md): AudioPhysx / QoL · Unreal Engine 5.8.4 development source
-- [AP: Trigger Cooldown](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-cooldown.md): AudioPhysx / QoL · Unreal Engine 5.8.4 development source
-- [AP: Trigger Probability](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-probability.md): AudioPhysx / QoL · Unreal Engine 5.8.4 development source
-- [AP: Distance Switch (Dynamic)](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/distance-switch.md): AudioPhysx / QoL · Unreal Engine 5.8.4 development source
-- [AP: Stereo to Mono](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/stereo-to-mono.md): AudioPhysx / QoL · Unreal Engine 5.8.4 development source
-- [QoL: fewer repeated control graphs](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol.md): Not everything in AudioPhysx needs to process audio samples. Many MetaSounds become difficult to maintain because the same housekeeping logic is rebuilt
-- [How to use the node tutorials](https://DaSypher.github.io/AudioPhysx-Docs/metasound/node-tutorials.md): Every AudioPhysx MetaSound node has its own page in the left sidebar. Expand Playback, Acoustics, Propagation or QoL and select the node you want to build. You no longer need to navigate through an extra generic “Nodes” folder or a second “node reference” directory.
+- [AP: Float Smoother](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/float-smoother.md): Turn abrupt control changes into more natural transitions without adding an audio filter to the signal.
+- [AP: Trigger Cooldown](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-cooldown.md): Prevent bursts of nearly simultaneous gameplay events from becoming a wall of repeated sound.
+- [AP: Trigger Probability](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/trigger-probability.md): Make optional sound details happen occasionally rather than on every gameplay event.
+- [AP: Distance Switch (Dynamic)](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/distance-switch.md): Choose which gameplay-audio branch should react to an event based on the current source-to-listener distance.
+- [AP: Stereo to Mono](https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/stereo-to-mono.md): A deliberate exit from a stereo AudioPhysx graph when the next stage needs one mono audio stream.
 - [Interfaces and external audio parameters](https://DaSypher.github.io/AudioPhysx-Docs/metasound/interfaces.md): AudioPhysx separates gameplay-side world queries from audio rendering. One consequence is that some MetaSound inputs are fed by named parameters or registered interfaces rather than being authored independently in each graph.
 
 ## Blueprint integration
 
-- [Projectile flybys from a path segment](https://DaSypher.github.io/AudioPhysx-Docs/blueprint/flyby.md): A useful projectile near-miss sound should represent a projectile that actually passed near the listener, not every time any weapon fired. AudioPhysx's flyby helper accepts the start and end of a projectile path segment, its speed, and an audible radius.
+- [Projectile flybys from a path segment](https://DaSypher.github.io/AudioPhysx-Docs/blueprint/flyby.md): A flyby should occur because a projectile passes close to the listener, not simply because a weapon is fired. AudioPhysx takes a segment of the projectile's path and its travel speed, then estimates the closest approach to the listener.
 - [Querying sound routes through the level](https://DaSypher.github.io/AudioPhysx-Docs/blueprint/acoustic-paths.md): A line from source to listener may be clear, obstructed by a wall or partly bypassed through an opening. AudioPhysx provides a game-thread acoustic path solver to estimate how these possibilities affect the sound.
 - [Playing sounds from Blueprint](https://DaSypher.github.io/AudioPhysx-Docs/blueprint/playback-helpers.md): Many AudioPhysx sounds begin in ordinary gameplay code. A character performs an interaction, a projectile hits a surface, or a persistent emitter needs to follow an Actor.
 - [Representing the acoustic scene](https://DaSypher.github.io/AudioPhysx-Docs/blueprint/components.md): AudioPhysx includes optional components that associate sounds, physical obstacles and openings with real level objects. They are designed to let a managed acoustic system reason about where a sound begins and what it passes through.

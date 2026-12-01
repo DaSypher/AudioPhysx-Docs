@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -139,7 +139,7 @@
 <p>Most Wave Players expose <code translate="no" v-pre>Out Left</code> and <code translate="no" v-pre>Out Right</code>. Acoustic processors commonly expect <code translate="no" v-pre>In Left</code> and <code translate="no" v-pre>In Right</code> and expose <code translate="no" v-pre>Out Left</code> and <code translate="no" v-pre>Out Right</code> again. Their delay and filter histories are separate, so a stereo recording can travel through the chain without being summed into mono at the first stage. The world controls—distance, obstruction, material or speed—are often shared across both channels because they describe one source-to-listener relationship.</p>
 <h2 id="how-to-connect-stereo-nodes">How to connect stereo nodes</h2>
 <p>A basic full-stereo path might begin with <code translate="no" v-pre>AP: Random Wave Player</code>, continue through <code translate="no" v-pre>AP: Material Transmission</code>, and then feed a stereo MetaSound Source. Connect the player&#x27;s Left output to the processor&#x27;s Left input and Right to Right. The processor&#x27;s Left and Right outputs then connect to the corresponding Source channels. If you accidentally connect the same channel to both inputs, you may hear duplicated mono rather than the original stereo recording.</p>
-<!-- IMAGE SLOT: docs/static/images/graphs/graph-stereo-overview.png -->
+<!-- IMAGE SLOT: site/static/images/graphs/graph-stereo-overview.png -->
 <p>This also means you can combine source design and processing more freely. A Layered Wave Player can mix a stereo mechanical texture with other recordings; Early Reflections can preserve independent channel history; Dynamic Propagation can delay each stereo channel without first summing them. The effects still have limits and shared physical controls, but stereo content is no longer discarded merely because the plugin&#x27;s internal renderer has a mono output.</p>
 <h2 id="when-mono-is-still-the-better-result">When mono is still the better result</h2>
 <p>A small object making a footstep, a gun muzzle report or a collision at a known world position often behaves conceptually as a <strong>point source</strong>. Unreal&#x27;s spatializer may be better suited to positioning one mono signal in 3D than a wide stereo recording whose left/right cues were captured or designed for a different listening position. The correct choice depends on the type of sound, the project&#x27;s spatialization settings and the listening test.</p>
@@ -148,7 +148,7 @@
 <pre translate="no" class="language-none"><code v-pre class="language-none">Mono = 0.5 × (Left + Right)</code></pre>
 </doc-codeblock></div>
 <p>This keeps dual-mono content at the same level rather than summing it 6 dB hotter. It cannot preserve the original stereo field, and opposite-polarity material may cancel during the fold-down. Always audition an important effect in mono before shipping it—especially if you have layered stereo bass or strongly phase-shifted recordings.</p>
-<!-- IMAGE SLOT: docs/static/images/graphs/graph-stereo-to-mono.png -->
+<!-- IMAGE SLOT: site/static/images/graphs/graph-stereo-to-mono.png -->
 <h2 id="migrating-existing-graphs">Migrating existing graphs</h2>
 <p>If your MetaSound was authored with an older AudioPhysx version, back it up before opening it in the stereo build. Verify the installed module is actually the stereo version, inspect saved node pins, reconnect Left and Right audio paths, and change the MetaSound Source output format only when the finished sound design needs it. Mono-only graphs can use the converter rather than forcing the entire pipeline back to mono.</p>
 <p>Do not treat trigger and Float nodes as part of this migration. <code translate="no" v-pre>AP: Doppler Ratio</code>, <code translate="no" v-pre>AP: Float Smoother</code>, <code translate="no" v-pre>AP: Trigger Probability</code>, <code translate="no" v-pre>AP: Trigger Cooldown</code> and <code translate="no" v-pre>AP: Distance Switch</code> do not render audio samples, so their existing event/number pin contracts remain appropriate. <strong>AP: Stereo to Mono</strong> is the deliberate mono-output exception. Recompile the graph and check real stereo separation using a test recording with noticeably different Left and Right content.</p>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -141,7 +141,7 @@
 <p>Use a short, bright source such as speech, a hand clap or a mechanical impact. A strong high-frequency component makes it easier to hear what the obstruction processor changes. Put the source behind a simple wall and establish a clear listening reference before adding effects. When the recording is already very dull, it may be difficult to hear the difference between correct transmission and an ineffective setup.</p>
 <h2 id="assemble-the-metasound-and-test-it">Assemble the MetaSound and test it</h2>
 <p>For the simplest comparison, use Material Transmission with a controlled <code translate="no" v-pre>Obstructed</code> Boolean and set the high-band loss larger than the low-band loss. Connect <code translate="no" v-pre>In Left</code> and <code translate="no" v-pre>In Right</code>, then the processed stereo outputs. For world-selected path processing, first print the route from the acoustic Blueprint query and feed its four-value Float Array into Acoustic Paths. Pass the upstream completion trigger into <code translate="no" v-pre>Source Finished</code> so delayed audio is not cut off.</p>
-<!-- IMAGE SLOT: docs/static/images/graphs/graph-acoustic-obstruction.png -->
+<!-- IMAGE SLOT: site/static/images/graphs/graph-acoustic-obstruction.png -->
 <h2 id="judge-the-result-in-a-game">Judge the result in a game</h2>
 <p>The blocked version should generally become quieter and less bright while still sounding like the same source. If it is overly muffled, check whether Unreal&#x27;s native occlusion is also active. If the effect appears too late, check the path delay and the amount of delay buffering reserved by the node. A world-derived path model is only as reliable as its collision data and query settings.</p>
 <p>A repeatable test in a small scene is more valuable than adding several processors at once. Check the Source&#x27;s channel layout and all completion events before moving the same graph into a large level. If the audio will ultimately be positioned as a mono point source, audition the <a href="../../metasound/qol-nodes/stereo-to-mono/">Stereo to Mono</a> version as well as the full stereo path.</p>

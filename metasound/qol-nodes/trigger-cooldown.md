@@ -1,11 +1,8 @@
 # AP: Trigger Cooldown
 
-**AudioPhysx / QoL** · Unreal Engine 5.8.4 development source
-
 Prevent bursts of nearly simultaneous gameplay events from becoming a wall of repeated sound.
 
-## Understanding the behaviour
-
+## How it works
 A collision system, animation notify or gameplay event can generate more triggers than the player should hear. Trigger Cooldown accepts an incoming event, then blocks further events for a chosen amount of time. The ones that pass are emitted from `On Passed`; rejected events can be observed through `On Rejected`. Both outputs are triggers, and the underlying signal remains sample-addressed within the audio block.
 
 The node does not render audio and therefore has no stereo or mono channels. Its purpose is to control which requests reach a Wave Player. The remaining cooldown is exposed as a Float so you can inspect or further condition the behaviour.
@@ -14,7 +11,7 @@ Imagine a rigid object scraping across a surface. The gameplay collision system 
 
 This is not always appropriate for actual automatic gunfire: if every shot is meaningful, rejecting deliberately scheduled shots could damage weapon timing.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Wire `On Passed` to the Wave Player `Play`. Connect the player `Out Left`/`Out R
 >>> 5. Test bursts and reset
 Send several quick triggers and verify some are rejected during the cooldown. Trigger `Reset` to clear the cooldown, then test again. The cooldown filters events; it does not modify the waveform.
 >>>
-
-**After the basic setup:** Place the node between the original event and your playback node. Connect the event to `In`, set `Cooldown (ms)`, and connect `On Passed` to the target player's `Play`. To diagnose a missing sound, route `On Rejected` to a debug trigger or another temporary diagnostic graph. Use `Reset` when you intentionally want to abandon the current cooldown, for example when a new distinct interaction begins.
 
 Compare a high-frequency burst with and without the cooldown. The accepted events should remain properly timed; they are not queued to play later after the cooldown has passed.
 

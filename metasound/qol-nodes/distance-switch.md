@@ -1,11 +1,8 @@
 # AP: Distance Switch (Dynamic)
 
-**AudioPhysx / QoL** · Unreal Engine 5.8.4 development source
-
 Choose which gameplay-audio branch should react to an event based on the current source-to-listener distance.
 
-## Understanding the behaviour
-
+## How it works
 Dynamic Distance Switch examines `Distance (cm)` when `Play` arrives and routes that trigger through one of several expandable distance ranges. It can also provide a gain value for the selected branch. Crucially, this node does **not** decode audio or mix stereo channels. The branches can point to any appropriate playback nodes, including the new stereo Wave Players, so the switch's output remains an event rather than a sound stream.
 
 Dynamic groups let a graph designer add the needed ranges without having a fixed palette of near, medium and far pins in every project. The range boundaries and global maximum distance determine which route is selected or whether the request is out of range.
@@ -14,7 +11,7 @@ Imagine an explosion with three entirely different MetaSound chains: a close cha
 
 That is a different design choice from Distance Wave Player, which selects recordings and plays them within one integrated node. Use the switch when the entire graph branch, not just the Wave Asset, should change.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Connect each range-specific `Play` output to its corresponding Wave Player `Play
 >>> 5. Check selection and range errors
 Trigger the switch with `Play` at different distances. Observe `Selected Index` and optional `Out of Range` or `Invalid Ranges` outputs when troubleshooting; use the accompanying `Gain` control only if downstream playback/mixing is wired to consume it.
 >>>
-
-**After the basic setup:** Configure the desired number of distance ranges and set their `Start Distance (cm)` values in ascending order. Supply the current source-listener distance, then connect the appropriate range `Play` output to each branch's starting trigger. If using the range `Gain` output, explicitly wire it into a compatible gain control; it does nothing acoustically unless the downstream signal chain consumes it.
 
 Trigger at known distances and monitor `Selected Index`. The node provides `Out of Range` and `Invalid Ranges` diagnostic triggers, which help distinguish an intentionally unselected event from a malformed distance configuration.
 

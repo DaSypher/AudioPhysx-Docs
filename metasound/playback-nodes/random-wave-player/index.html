@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>AP: Random Wave Player</title>
     <meta name="title" content="AP: Random Wave Player">
-    <meta name="description" content="AudioPhysx / Playback · Unreal Engine 5.8.4 development source">
+    <meta name="description" content="A reliable starting point for any event that should sound familiar without replaying precisely the same recording every time.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player/">
     <meta property="og:title" content="AP: Random Wave Player">
-    <meta property="og:description" content="AudioPhysx / Playback · Unreal Engine 5.8.4 development source">
+    <meta property="og:description" content="A reliable starting point for any event that should sound familiar without replaying precisely the same recording every time.">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -31,18 +31,18 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player/">
     <meta name="twitter:title" content="AP: Random Wave Player">
-    <meta name="twitter:description" content="AudioPhysx / Playback · Unreal Engine 5.8.4 development source">
+    <meta name="twitter:description" content="A reliable starting point for any event that should sound familiar without replaying precisely the same recording every time.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -135,15 +135,14 @@
 
                 <!-- Page content  -->
 <h1 id="ap-random-wave-player">AP: Random Wave Player</h1>
-<p><strong>AudioPhysx / Playback</strong> · Unreal Engine 5.8.4 development source</p>
 <p>A reliable starting point for any event that should sound familiar without replaying precisely the same recording every time.</p>
-<!-- IMAGE SLOT: docs/static/images/nodes/node-random-wave-player.png -->
-<h2 id="understanding-the-behaviour">Understanding the behaviour</h2>
+<h2 id="how-it-works">How it works</h2>
 <p>The Random Wave Player takes a collection of Wave Assets and makes a selection whenever <code translate="no" v-pre>Play</code> is triggered. Once the selection is accepted, that recording plays through the node&#x27;s stereo output. Unlike a graph built from separate random-number, asset-switch and Wave Player elements, selection and concurrent playback are handled together. The node also exposes whether a requested start was rejected, which is useful when you are debugging empty arrays or reaching a voice limit.</p>
 <p>Stereo matters particularly if the source recording contains actual left/right differences. The player now mixes its active voices into independent <code translate="no" v-pre>Out Left</code> and <code translate="no" v-pre>Out Right</code> buffers, rather than collapsing recordings to a single channel. If this is a tightly positioned 3D footstep, you may still choose to downmix at the end of the graph; the point is that no early stage forces you to discard stereo material.</p>
+<!-- IMAGE SLOT: site/static/images/nodes/node-random-wave-player.png -->
 <p>Consider a character handling a set of loose metal objects. You might have six recordings of a similar small impact, each with slightly different rhythm and resonance. Randomly choosing between them prevents a short repeated animation from sounding machine-generated. For a weapon or collision system, the same node can respond to closely spaced triggers while older recordings are still ringing out, up to the configured voice limit.</p>
 <p>A collection of recordings should sound like a family. Random selection does not automatically equalize their loudness or remove poorly trimmed silence. Prepare the Wave Assets so the listener notices physical variation rather than inconsistent editing.</p>
-<h2 id="build-the-sound--step-by-step">Build the sound — step by step</h2>
+<h2 id="build-it-in-metasound">Build it in MetaSound</h2>
 <p>The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.</p>
 <doc-steps>
    <doc-step id="create-a-stereo-metasound-source" step-number="1">
@@ -167,8 +166,7 @@
 <p>Play the Source several times and check <code translate="no" v-pre>Selected Index</code> if you are debugging which take was chosen. Rapidly retrigger to confirm your chosen voice limit is appropriate. <code translate="no" v-pre>On Rejected</code> is a useful signal when nothing can play.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: docs/static/images/graphs/setup-random-wave-player.png -->
-<p><strong>After the basic setup:</strong> Create a stereo MetaSound Source and add <code translate="no" v-pre>AP: Random Wave Player</code>. Supply several recordings to <code translate="no" v-pre>Waves</code>, connect <code translate="no" v-pre>On Play</code> or your own event to <code translate="no" v-pre>Play</code>, and connect <code translate="no" v-pre>Out Left</code> and <code translate="no" v-pre>Out Right</code> to the corresponding Source outputs. Begin with a modest <code translate="no" v-pre>Max Voices</code> setting, trigger the node repeatedly, and listen for overlap. If the Source is intentionally mono, route the two outputs into <code translate="no" v-pre>AP: Stereo to Mono</code> first.</p>
+<!-- IMAGE SLOT: site/static/images/graphs/setup-random-wave-player.png -->
 <p>When <code translate="no" v-pre>No Immediate Repeat</code> is enabled, the node attempts to avoid selecting the previous recording when there is more than one valid option. <code translate="no" v-pre>Selected Index</code> makes it easy to confirm that selection is working even when the recordings happen to sound similar.</p>
 <p><code translate="no" v-pre>Pitch Shift (st)</code> alters playback pitch in semitones; positive values are higher, negative values lower. This is a playback-rate-style change, so consider how it affects perceived duration and naturalness. <code translate="no" v-pre>Max Voices</code> limits how many recordings may exist simultaneously. <code translate="no" v-pre>On Finished</code> indicates natural completion of the final active voice, whereas <code translate="no" v-pre>On Rejected</code> identifies an unsuccessful start request rather than playing a replacement silence. These are event outputs, not audio buffers.</p>
 <p><strong>Practical limitations.</strong> For performance, avoid setting voice capacity arbitrarily high on effects triggered dozens of times per frame. More active voices mean more decoding and mixing work. Audition realistic bursts in a packaged Development build and verify that the sound still follows the gameplay event when the pool is busy. A single long ambient recording would generally be better served by a normal Unreal playback workflow than a constantly retriggered random one-shot player.</p>
@@ -215,7 +213,7 @@
                         <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../metasound/playback-nodes/shuffle-bag-wave-player/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
-                                <span class="block mt-1">AP: Shuffle-​Bag Wave Player</span>
+                                <span class="block mt-1">Shuffle-​Bag Wave Player</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>
@@ -259,6 +257,6 @@
 
     <div id="retype-overlay-target"></div>
 
-        <script data-cfasync="false">window.__DOCS__ = { "title": "AP: Random Wave Player", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/metasound/playback-nodes/random-wave-player.md" }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Random Wave Player", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/metasound/playback-nodes/random-wave-player.md" }</script>
 </body>
 </html>

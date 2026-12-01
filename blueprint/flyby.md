@@ -1,27 +1,35 @@
 # Projectile flybys from a path segment
 
-A useful projectile near-miss sound should represent a projectile that actually passed near the listener, not every time any weapon fired. AudioPhysx's flyby helper accepts the start and end of a projectile path segment, its speed, and an audible radius. It can calculate the point of closest approach and an approximate arrival time. The audio renderer then uses that result to play a whizz and, where appropriate, a shock-like crack.
+A flyby should occur because a projectile **passes close to the listener**, not simply because a weapon is fired. AudioPhysx takes a segment of the projectile's path and its travel speed, then estimates the closest approach to the listener. If the path is sufficiently close, the system can schedule a whizz and, where appropriate, a supersonic crack.
 
-The public Blueprint API exposes `AP: Calculate Flyby`, which returns an `FAPFlybyResult` with values such as `bAudible`, `bShockWave`, `ClosestPoint`, `DistanceMeters`, `SpeedMetersPerSecond`, `Intensity` and `ArrivalSeconds`. This is valuable for debugging because it lets you inspect the geometry and acoustic decision **without immediately scheduling audio**. `AP: Play Projectile Flyby` combines the calculation with world-level scheduling; a `true` return means the request was accepted for scheduling, not that the listener has already heard the resulting sound.
+This separates the *gameplay calculation* from the *sound itself*. The Blueprint helper decides whether the projectile qualifies as a near miss and estimates when it should be heard. A MetaSound then selects your recordings and renders the left and right audio channels. You can test the calculation independently before trying to debug playback.
 
-## Connect the stereo MetaSound
+The Blueprint API provides **AP: Calculate Flyby**, which reports the closest point, distance, speed, intensity, arrival time and audible/shock flags. **AP: Play Projectile Flyby** adds the scheduling step. Its Boolean return indicates the request was accepted for scheduling, **not** that the sound has finished playing.
 
-Create a stereo MetaSound Source and add [AP: Flyby Wave Player](../metasound/playback-nodes/flyby-wave-player.md). Supply one or more `Whizz Waves` and optionally `Crack Waves`. Connect `Out Left` and `Out Right` to the Source's corresponding stereo outputs. Expose the following **Float** inputs with precisely these names, as used by the current flyby world subsystem:
+## Build the flyby sound
 
-- `AP.Flyby.DistanceM` → `Distance (m)`
-- `AP.Flyby.SpeedMps` → `Speed (m/s)`
-- `AP.Flyby.Intensity` → `Intensity`
-- `AP.Flyby.SpeedOfSoundMps` → `Speed of Sound (m/s)`
-- `AP.Flyby.Shock` → `Shock`
+Create a **Stereo MetaSound Source** and add [AP: Flyby Wave Player](../metasound/playback-nodes/flyby-wave-player.md). In **Whizz Waves**, add several recordings of a projectile passing nearby. **Crack Waves** is optional and supplies the separate sharp layer when the world-side result requests a shock effect. Connect the node's **Out Left** and **Out Right** to the corresponding Source outputs.
 
-These are parameter-name contracts, not arbitrary labels. A name that looks nearly identical but differs in punctuation or capitalization should not be assumed to update the intended MetaSound input. The subsystem sets these controls before starting the sound.
+Before testing the Blueprint, expose five Float inputs on the MetaSound Source. They carry the calculated distance, speed, intensity, speed of sound and shock state. The world subsystem sets these controls before the sound starts, so their names must match exactly. You can find the full spelling in the expandable reference below rather than memorizing a long list while building the graph.
 
-## Send a path from gameplay
+==- Exact MetaSound parameter names
 
-For a hitscan weapon, use the muzzle or trace start as `PathStart`, and the hit location or maximum trace end as `PathEnd`. Pass the final MetaSound Source as `FlybyMetaSound`. Provide projectile speed in **metres per second** and the audible radius in **metres**. A newly submitted hitscan event normally has a path age of zero.
+- **`AP.Flyby.DistanceM`** → **Distance (m)** — closest pass in metres.
+- **`AP.Flyby.SpeedMps`** → **Speed (m/s)** — projectile speed in metres per second.
+- **`AP.Flyby.Intensity`** → **Intensity** — strength of the near-miss effect.
+- **`AP.Flyby.SpeedOfSoundMps`** → **Speed of Sound (m/s)** — acoustic reference speed.
+- **`AP.Flyby.Shock`** → **Shock** — requested shock-layer state, normally 0 or 1.
 
-For moving projectiles, provide successive path segments from the projectile's actual movement. `ProjectileInstance` should represent one distinct projectile, not the weapon that fires many rounds, because the world subsystem may use it to suppress duplicate near misses. `PathAgeSeconds` describes when the submitted segment occurred relative to the query; incorrect values may change the apparent arrival timing.
+These names come from the current AudioPhysx flyby world subsystem. Spelling and capitalization are significant.
 
-Start with an obviously close path and print the calculation result. Next submit a path outside the audible radius, then compare slower and faster projectiles. Only after the geometry makes sense should you tune the recordings and their stereo output. A close flyby may still be appropriate as a mono spatialized source in some projects; Stereo to Mono provides that option downstream.
+===
 
-The current acoustic model is deliberately approximate: it assumes simplified path and speed behaviour rather than a full shock-front or trajectory simulation. Measure the finished result by listening in your own game and check for duplicates, unrealistic near-miss thresholds and excessively loud cracks.
+## Connect it to your weapon
+
+For a hitscan shot, use the muzzle or trace start as **PathStart** and the impact point or maximum trace end as **PathEnd**. Pass the MetaSound Source as **FlybyMetaSound**. Projectile speed is measured in **metres per second**, the audible radius is measured in **metres**, and the path positions are Unreal world locations (normally centimetres). A fresh hitscan event usually has a path age of zero.
+
+Call **AP: Play Projectile Flyby** once for that shot. First test a path that passes close beside the listener, then move the line outside your audible radius and confirm the helper no longer accepts it. Once the geometry behaves as expected, fine-tune the wave selection, level and spatialization.
+
+For physical projectiles, send actual successive movement segments instead of one imagined future path. If supplied, **ProjectileInstance** should identify the individual projectile rather than the weapon that fires it. This allows repeated segments of the same bullet to be handled without making unrelated bullets look identical to the scheduler. **PathAgeSeconds** describes how old the supplied segment is and affects the timing estimate.
+
+The model is intentionally a believable game-audio approximation rather than a full aerodynamic solver. Test fast passes, different listener positions and repeated segments in a packaged game. If you need a single spatialized point source instead of stereo playback, use [Stereo to Mono](../metasound/qol-nodes/stereo-to-mono.md) at the end of your stereo processing chain.

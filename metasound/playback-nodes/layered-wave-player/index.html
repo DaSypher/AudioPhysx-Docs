@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>AP: Layered Wave Player</title>
     <meta name="title" content="AP: Layered Wave Player">
-    <meta name="description" content="AudioPhysx / Playback · Unreal Engine 5.8.4 development source">
+    <meta name="description" content="Combine several recordings into a single composite sound while controlling the level, pitch and onset of each layer.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/layered-wave-player/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/layered-wave-player/">
     <meta property="og:title" content="AP: Layered Wave Player">
-    <meta property="og:description" content="AudioPhysx / Playback · Unreal Engine 5.8.4 development source">
+    <meta property="og:description" content="Combine several recordings into a single composite sound while controlling the level, pitch and onset of each layer.">
     <meta property="og:site_name" content="AudioPhysx">
     <meta property="og:locale" content="en_US">
 
@@ -31,18 +31,18 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/layered-wave-player/">
     <meta name="twitter:title" content="AP: Layered Wave Player">
-    <meta name="twitter:description" content="AudioPhysx / Playback · Unreal Engine 5.8.4 development source">
+    <meta name="twitter:description" content="Combine several recordings into a single composite sound while controlling the level, pitch and onset of each layer.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/layered-wave-player.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -135,15 +135,14 @@
 
                 <!-- Page content  -->
 <h1 id="ap-layered-wave-player">AP: Layered Wave Player</h1>
-<p><strong>AudioPhysx / Playback</strong> · Unreal Engine 5.8.4 development source</p>
 <p>Combine several recordings into a single composite sound while controlling the level, pitch and onset of each layer.</p>
-<!-- IMAGE SLOT: docs/static/images/nodes/node-layered-wave-player.png -->
-<h2 id="understanding-the-behaviour">Understanding the behaviour</h2>
+<h2 id="how-it-works">How it works</h2>
 <p>Many complex game sounds are deliberately built from layers: a sharp transient that establishes the attack, a low-frequency body that provides weight, and a mechanical or environmental texture that identifies the object. Layered Wave Player starts those recordings as one stack and mixes them into stereo output. Each layer has its own recording, optional gain, optional pitch offset and optional start delay.</p>
 <p>The controls use aligned arrays: the value at index 2 in <code translate="no" v-pre>Layer Gains (dB)</code> belongs to the Wave Asset at index 2 in <code translate="no" v-pre>Layer Waves</code>. Missing optional array values default to the documented neutral values. Separate left/right audio buffers mean layered stereo recordings remain stereo rather than being mixed into a single common channel.</p>
+<!-- IMAGE SLOT: site/static/images/nodes/node-layered-wave-player.png -->
 <p>Think of an energy weapon: a short bright crack, a low synthesized pulse and a delayed resonance tail. Rather than pre-rendering every possible combination, you can author three independent recordings and control their balance in the MetaSound. The third layer may begin a few milliseconds later to make the source feel heavier without pretending that every recorded element started at the exact same instant.</p>
 <p>The same approach is useful for mechanical impacts, doors, or cinematic effects, although it should not be applied to every tiny event simply because layering is available.</p>
-<h2 id="build-the-sound--step-by-step">Build the sound — step by step</h2>
+<h2 id="build-it-in-metasound">Build it in MetaSound</h2>
 <p>The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.</p>
 <doc-steps>
    <doc-step id="create-a-single-stereo-sound-effect" step-number="1">
@@ -167,8 +166,7 @@
 <p>Audition the combined effect and adjust gain/delay until the layers form one coherent event. Use <code translate="no" v-pre>Active Layers</code> and <code translate="no" v-pre>On Rejected</code> to investigate capacity issues; summing multiple loud layers can clip.</p>
    </doc-step>
 </doc-steps>
-<!-- IMAGE SLOT: docs/static/images/graphs/setup-layered-wave-player.png -->
-<p><strong>After the basic setup:</strong> Populate <code translate="no" v-pre>Layer Waves</code> in a clear order and, if needed, add matching entries to <code translate="no" v-pre>Layer Gains (dB)</code>, <code translate="no" v-pre>Layer Pitch (st)</code> and <code translate="no" v-pre>Layer Delays (ms)</code>. The current implementation allows up to eight configured layers. Trigger <code translate="no" v-pre>Play</code> once and connect <code translate="no" v-pre>Out Left</code> / <code translate="no" v-pre>Out Right</code> to the Source. Start with zero gain offsets and zero delays so you can hear the natural edit points, then adjust one layer at a time.</p>
+<!-- IMAGE SLOT: site/static/images/graphs/setup-layered-wave-player.png -->
 <p>The node treats one stack as a coordinated event. If it cannot reserve sufficient voices for an eligible stack, it can reject the request rather than partially starting only some layers. <code translate="no" v-pre>Active Layers</code> helps diagnose how much of the voice budget is currently occupied.</p>
 <p><code translate="no" v-pre>Layer Gains (dB)</code> are per-layer trims, not master volume. <code translate="no" v-pre>Layer Pitch (st)</code> uses semitone offsets, and <code translate="no" v-pre>Layer Delays (ms)</code> shifts the start time of each layer by up to the configured supported range. <code translate="no" v-pre>Max Voices</code> is the total voice budget across currently playing stacks, not the number of possible layer slots. <code translate="no" v-pre>On Rejected</code> reports a stack that could not start; <code translate="no" v-pre>On Finished</code> indicates natural completion after the final active layer.</p>
 <p><strong>Practical limitations.</strong> Stereo layering creates more opportunities for phase and loudness problems. Two low-frequency recordings with different timing may reinforce or cancel each other unpredictably. Use realistic game volumes, inspect peaks, and try the final output both in stereo and downmixed to mono, particularly if the effect will be spatialized as a single point in the world.</p>
@@ -207,7 +205,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">AP: Random Sequence Wave Player</span>
+                                <span class="block mt-1">Random Sequence Wave Player</span>
                             </span>
                         </a>
                     </div>
@@ -216,7 +214,7 @@
                         <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../metasound/playback-nodes/start-loop-end/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
-                                <span class="block mt-1">AP: Start Loop End Player</span>
+                                <span class="block mt-1">Start Loop End Player</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>
@@ -260,6 +258,6 @@
 
     <div id="retype-overlay-target"></div>
 
-        <script data-cfasync="false">window.__DOCS__ = { "title": "AP: Layered Wave Player", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/metasound/playback-nodes/layered-wave-player.md" }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Layered Wave Player", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/metasound/playback-nodes/layered-wave-player.md" }</script>
 </body>
 </html>

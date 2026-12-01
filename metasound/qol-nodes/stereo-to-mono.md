@@ -1,11 +1,8 @@
 # AP: Stereo to Mono
 
-**AudioPhysx / QoL** · Unreal Engine 5.8.4 development source
-
 A deliberate exit from a stereo AudioPhysx graph when the next stage needs one mono audio stream.
 
-## Understanding the behaviour
-
+## How it works
 AudioPhysx's updated playback and DSP nodes preserve two channels by default. That is useful for stereo recordings and creative effects, but some Source layouts and downstream processors expect a single audio buffer. **AP: Stereo to Mono** exists so you can decide exactly where that conversion happens instead of losing channel information early in the graph.
 
 The converter reads `In Left` and `In Right` and writes one `Out Mono` buffer. Its math is intentionally simple: for each frame, the output is **0.5 × (Left + Right)**. If both input channels contain the same signal, the resulting mono level remains the same instead of doubling. There is no intentional delay or extra sample-buffer history introduced by the node.
@@ -14,7 +11,7 @@ Suppose your layered weapon effect combines stereo mechanical recordings, a left
 
 It is also useful for compatibility with a mono-only signal processor. However, converting to mono always sacrifices some stereo spatial information, so it should be a conscious decision.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -33,8 +30,6 @@ Route the converter `Out Mono` to the Mono Source audio output. The converter fo
 >>> 5. Compare the playback carefully
 Audition a true stereo recording through both a stereo Source and the downmixed Mono Source. Listen for narrowed spatial width and possible cancellation of opposing-polarity content, then judge which format best suits your 3D sound.
 >>>
-
-**After the basic setup:** Add `AP: Stereo to Mono` from **AudioPhysx → QoL** after the last stereo stage that needs both channels. Connect the source or processor's `Out Left` to `In Left` and `Out Right` to `In Right`. Then connect the converter's `Out Mono` to a mono MetaSound output or mono-only downstream node.
 
 Start by testing a dual-mono signal, then a recording with different left/right content. Compare the folded-down result with the original stereo mix. If a strong instrument or effect disappears in mono, inspect phase relationships in the recording or layered chain before treating the converter as the cause.
 

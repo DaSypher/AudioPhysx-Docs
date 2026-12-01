@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -141,7 +141,7 @@
 <p>Imagine a powered door that makes three recognizably ordered sounds: a button or access click, the motor moving, and a final latch. Record several alternatives for each distinct phase. Store all opening clicks in one array, all motor variations in a second, and all closing clunks in a third. Keeping the arrays semantically separate is more important than their exact size.</p>
 <h2 id="assemble-the-metasound-and-test-it">Assemble the MetaSound and test it</h2>
 <p>Create a stereo Source with Random Sequence Wave Player and expand it to three array steps. Connect the arrays in the desired order, route <code translate="no" v-pre>Play</code> from one interaction trigger, then connect both stereo audio outputs. With <code translate="no" v-pre>Loop Sequence</code> disabled, <code translate="no" v-pre>On Finished</code> can end the Source after the last phase. Trigger the action repeatedly and listen to how the selected recordings change without changing the overall structure.</p>
-<!-- IMAGE SLOT: docs/static/images/graphs/graph-random-sequence.png -->
+<!-- IMAGE SLOT: site/static/images/graphs/graph-random-sequence.png -->
 <h2 id="judge-the-result-in-a-game">Judge the result in a game</h2>
 <p>The player waits for the chosen recording in one phase to finish before beginning the next. That makes this much easier to maintain than a chain of hard-coded delays when you replace assets later. If you actually need multiple stages to sound at once, use Layered Wave Player instead; that is a mixing problem, not a sequencing problem.</p>
 <p>A repeatable test in a small scene is more valuable than adding several processors at once. Check the Source&#x27;s channel layout and all completion events before moving the same graph into a large level. If the audio will ultimately be positioned as a mono point source, audition the <a href="../../metasound/qol-nodes/stereo-to-mono/">Stereo to Mono</a> version as well as the full stereo path.</p>

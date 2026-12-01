@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/AudioPhysx-Docs">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849425847790">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849426056121">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.849425847790" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849426056121" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849425847790" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849426056121" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -59,7 +59,7 @@
                 <div class="flex items-center px-2 md:px-6">
                     <a id="retype-branding-logo" href="https://DaSypher.github.io/AudioPhysx-Docs/" class="flex items-center leading-snug text-2xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">AudioPhysx</span>
-                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Site</span>
                 </div>
     
                 <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
@@ -141,7 +141,7 @@
 <p>Collect a short introductory attack or weapon mechanism, several main gunshot variations and one or more release/tail recordings. Keep the main recordings in a consistent tonal family. A gunshot that rings for 250 ms does <strong>not</strong> need to be cut to 100 ms just because the weapon fires at 600 rounds per minute; the scheduler is designed to let the recordings overlap.</p>
 <h2 id="assemble-the-metasound-and-test-it">Assemble the MetaSound and test it</h2>
 <p>Create a stereo Source and add Start Loop End Player. Fill <code translate="no" v-pre>Start Waves</code>, <code translate="no" v-pre>Loop Waves</code> and <code translate="no" v-pre>End Waves</code>. Route gameplay press to <code translate="no" v-pre>Start Firing</code> and release to <code translate="no" v-pre>Stop Firing</code>, then connect Left/Right audio and final completion. Set <code translate="no" v-pre>RPM</code> to 600 and audition a sustained hold: once the introductory recording finishes, middle shots should be scheduled roughly every 100 ms. Test <code translate="no" v-pre>Immediate Release</code> both on and off to hear whether active shots fade quickly or finish before the ending begins.</p>
-<!-- IMAGE SLOT: docs/static/images/graphs/graph-automatic-weapon.png -->
+<!-- IMAGE SLOT: site/static/images/graphs/graph-automatic-weapon.png -->
 <h2 id="judge-the-result-in-a-game">Judge the result in a game</h2>
 <p>A convincing automatic weapon should communicate a stable firing rhythm while allowing individual shot bodies and tails to overlap. The source has a bounded twelve-voice middle pool, so extremely high RPM plus long clips can saturate it and cause new scheduled shots to be skipped. If the event never finishes, check that <code translate="no" v-pre>Stop Firing</code> actually arrives; a missing release event is not an audio-decoder problem.</p>
 <p>A repeatable test in a small scene is more valuable than adding several processors at once. Check the Source&#x27;s channel layout and all completion events before moving the same graph into a large level. If the audio will ultimately be positioned as a mono point source, audition the <a href="../../metasound/qol-nodes/stereo-to-mono/">Stereo to Mono</a> version as well as the full stereo path.</p>
