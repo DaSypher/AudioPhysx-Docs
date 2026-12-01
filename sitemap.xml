@@ -34,13 +34,13 @@
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/examples/</loc>
   </url>
   <url>
-    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics/</loc>
-  </url>
-  <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/support/</loc>
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol/</loc>
+  </url>
+  <url>
+    <loc>https://DaSypher.github.io/AudioPhysx-Docs/blueprint/flyby/</loc>
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/playback-nodes/random-wave-player/</loc>
@@ -53,9 +53,6 @@
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/interfaces/</loc>
-  </url>
-  <url>
-    <loc>https://DaSypher.github.io/AudioPhysx-Docs/blueprint/flyby/</loc>
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/blueprint/acoustic-paths/</loc>
@@ -127,6 +124,9 @@
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/acoustics-nodes/early-reflections/</loc>
   </url>
   <url>
+    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/stereo-to-mono/</loc>
+  </url>
+  <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/support/troubleshooting/</loc>
   </url>
   <url>
@@ -137,9 +137,6 @@
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/propagation-nodes/dynamic-propagation/</loc>
-  </url>
-  <url>
-    <loc>https://DaSypher.github.io/AudioPhysx-Docs/metasound/qol-nodes/stereo-to-mono/</loc>
   </url>
   <url>
     <loc>https://DaSypher.github.io/AudioPhysx-Docs/support/faq/</loc>
