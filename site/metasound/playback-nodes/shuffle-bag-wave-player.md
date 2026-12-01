@@ -1,28 +1,26 @@
 ---
-label: "AP: Shuffle-Bag Wave Player"
-icon: file
+label: "Shuffle-Bag Wave Player"
 order: 99
 ---
 
 # AP: Shuffle-Bag Wave Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
 
 Variation selection that deliberately uses a bag of eligible recordings instead of always making an unrestricted random choice.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-shuffle-bag-wave-player.png -->
 
-## Understanding the behaviour
-
+## How it works
 A shuffle bag is useful when ordinary randomness still sounds repetitive. In a small sound library, the same take can be selected several times in a row by chance. Here, each eligible entry participates in the current bag, and `Play` draws from the remaining entries. When a cycle is exhausted, another bag can be constructed. Optional weights influence how the eligible entries participate in that selection process; they do not change the volume of the Wave Asset.
 
 Playback remains fully stereo. Each accepted sound is mixed into `Out Left` and `Out Right`, so a recorded stereo rustle or environmental hit can retain its channel information. `Selected Index` and `Bag Remaining` provide useful feedback for diagnosing unexpected variation choices without listening for tiny differences between similar clips.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-shuffle-bag-wave-player.png -->
 
 Imagine an NPC walking over a dry wooden floor. With a random player, it is possible to hear the same distinctive creak repeatedly. A bag approach distributes selection more deliberately across available takes. It can also work well for repeated mechanical clunks, short movement details and sets of similar destruction fragments.
 
 Do not confuse this with timing or sequencing. A shuffle bag determines **which** recording to play next. Your animation, footsteps system or game event still determines **when** the next `Play` trigger arrives.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Trigger the graph repeatedly and listen for distributed choices. Try `Seed` with
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-shuffle-bag-wave-player.png -->
-
-**After the basic setup:** Create a Wave Asset Array with your variations, then connect it to `Waves`. `Weights` is optional; its entries correspond by index to the Wave Assets, so keep the arrays aligned when you add or remove a recording. Connect the trigger and both stereo outputs in the same way as any other player. Trigger through a complete cycle and observe the remaining count to understand the node's behaviour.
 
 Use `Reset Bag` when you intentionally want to abandon the current selection history, such as after moving to a completely different interaction context. Resetting the bag does not automatically stop existing voices, so the sound that is already audible need not be cut off.
 

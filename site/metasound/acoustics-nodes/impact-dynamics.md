@@ -1,28 +1,26 @@
 ---
-label: "AP: Impact Dynamics"
-icon: file
+label: "Impact Dynamics"
 order: 87
 ---
 
 # AP: Impact Dynamics
 
-**AudioPhysx / Acoustics** · Unreal Engine 5.8.4 development source
 
 Use one impact recording more expressively by changing its attack and colour according to how hard the impact was.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-impact-dynamics.png -->
 
-## Understanding the behaviour
-
+## How it works
 Impact Dynamics takes an existing stereo audio recording plus an `Impact` trigger and an `Impact Strength` control in the 0–1 range. It uses the strength to interpolate between soft and hard gain/filter settings, with an additional transient enhancement for stronger events. This can make a single usable asset feel gentler for a light contact and brighter or more aggressive for a forceful collision.
 
 It does **not** detect a collision or compute collision impulse inside the audio thread. Your game, animation, trace or Blueprint helper decides that an impact occurred and provides a meaningful strength value. The node then shapes the audio. Both channels are processed independently, preserving the stereo source while applying the same intended impact strength.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-impact-dynamics.png -->
 
 Imagine a character dropping a small tool onto a wooden surface. A very light contact may need a soft, muted tap; a much stronger drop can need a brighter transient and greater level. Rather than importing dozens of almost identical strength variations, you can use a few recordings with dynamics that follow the gameplay's impact-strength signal.
 
 This becomes particularly valuable for many small environmental interactions. It should still be driven by plausible events: setting the strength to 1 on every minor collision can make an otherwise natural scene sound exaggerated and exhausting.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Trigger with a low strength and then a higher strength. Adjust `Transient Boost`
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-impact-dynamics.png -->
-
-**After the basic setup:** Connect your stereo impact recording to `In Left` and `In Right`, trigger its player and the Impact Dynamics `Impact` event together, and set `Impact Strength` appropriately. Begin with audible but moderate differences between `Soft Gain` / `Hard Gain` and between `Soft Cutoff (Hz)` / `Hard Cutoff (Hz)`. Audition at several strength values instead of testing only the extremes.
 
 The output includes `Applied Strength`, which exposes the clamped value used by the processor. That makes it useful for checking whether gameplay is sending valid input and whether the strength normalization behaves as you expect.
 

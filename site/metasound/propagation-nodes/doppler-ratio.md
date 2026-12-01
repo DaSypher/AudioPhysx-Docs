@@ -1,28 +1,26 @@
 ---
-label: "AP: Doppler Ratio"
-icon: file
+label: "Doppler Ratio"
 order: 83
 ---
 
 # AP: Doppler Ratio
 
-**AudioPhysx / Propagation** · Unreal Engine 5.8.4 development source
 
 Calculate a pitch multiplier from source and listener motion without rendering audio in the node itself.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-doppler-ratio.png -->
 
-## Understanding the behaviour
-
+## How it works
 The Doppler effect is a change in perceived frequency caused by relative movement along the line between source and listener. Doppler Ratio receives the source's velocity **toward** the listener and the listener's velocity **toward** the source, plus the speed of sound. From those controls it produces `Pitch Ratio`, a Float value suitable for a playback or modulation stage that accepts a linear pitch multiplier.
 
 Unlike Dynamic Propagation, this node does not take `In Left` or `In Right`, and it does not output audio. It remains a control-only node despite the broader move to stereo, because a numerical ratio does not have independent audio channels. Changing a control-only node to emit stereo audio would add complexity without making its result more correct.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-doppler-ratio.png -->
 
 Picture a horn attached to a train moving toward a stationary listener. The relevant speed is how fast the horn's source is approaching *along the listener direction*, not merely how fast the train is travelling somewhere on the map. A vehicle driving sideways across the listener's line of sight can have a large total velocity but a much smaller radial velocity.
 
 The same idea applies when the listener is moving. By supplying both toward-velocities you can model which party contributes to the perceived pitch change.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Audition a smooth pass-by. If another node or Unreal attenuation already applies
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-doppler-ratio.png -->
-
-**After the basic setup:** In Blueprint or your gameplay-side acoustic system, calculate signed radial velocity components in metres per second. Supply them to `Source Toward Listener (m/s)` and `Listener Toward Source (m/s)`. Positive values mean approaching, according to these pin labels. Use a sensible `Speed of Sound (m/s)` and connect the output ratio to a compatible playback-pitch control.
 
 Check a stationary case first: the ratio should be near the neutral value. Then test approaching and receding motion and confirm the resulting multiplier changes in the expected direction. Some downstream pitch inputs use semitones rather than ratios, so check the receiving node's unit before making the connection.
 

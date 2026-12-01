@@ -1,28 +1,26 @@
 ---
-label: "AP: Float Smoother"
-icon: file
+label: "Float Smoother"
 order: 81
 ---
 
 # AP: Float Smoother
 
-**AudioPhysx / QoL** · Unreal Engine 5.8.4 development source
 
 Turn abrupt control changes into more natural transitions without adding an audio filter to the signal.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-float-smoother.png -->
 
-## Understanding the behaviour
-
+## How it works
 Gameplay often updates a value less frequently than MetaSound renders samples. If a value jumps suddenly from low to high and feeds a gain or cutoff control, the audible effect can step harshly. Float Smoother responds to the current `Target` over time, with separate **rise** and **fall** time constants. This makes it possible to react quickly to increasing values but more gently to decreasing values, or vice versa.
 
 The node operates on Float controls once per audio block. It is intentionally not an audio-bearing stereo node: `Smoothed` represents one number, not a left/right waveform. There is no benefit in manufacturing two channels for a shared control value.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-float-smoother.png -->
 
 An engine-load parameter is a useful example. Throttle input may jump suddenly when a key is pressed, but the perceived engine response should rise over a short period and fall more gradually on release. A smoother can prevent the filter cutoff or gain from snapping between unrelated sonic states. You can make the same choice for obstruction amount, room wetness, mechanical tension and other slowly changing controls.
 
 Smoothing can improve believability, but too much smoothing makes sound feel disconnected from gameplay. The right times depend on the event.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Move `Target` while listening for less-stepped changes. Trigger `Snap` when you 
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-float-smoother.png -->
-
-**After the basic setup:** Connect the changing parameter to `Target` and route `Smoothed` to the downstream gain, cutoff, modulation or other Float input. Start with a short rise and a longer fall, then audition a sharp target change. Use `Snap` when you need the output to move immediately to the current target, such as after a teleport or an intentional reset.
 
 Keep your graph simple by using one Smoother before several consumers when they should all respond to the same conditioned value. Avoid creating independent smoothers for the same source unless they genuinely need different time responses.
 

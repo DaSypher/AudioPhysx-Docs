@@ -1,28 +1,26 @@
 ---
-label: "AP: Material Transmission"
-icon: file
+label: "Material Transmission"
 order: 89
 ---
 
 # AP: Material Transmission
 
-**AudioPhysx / Acoustics** · Unreal Engine 5.8.4 development source
 
 Give an obstructed sound a believable tonal change rather than making it merely quieter.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-material-transmission.png -->
 
-## Understanding the behaviour
-
+## How it works
 Sound transmitted through a door, wall or panel often loses more high-frequency detail than low-frequency weight. Material Transmission takes stereo audio and an externally supplied `Obstructed` Boolean, then applies a frequency-shaped loss model whose low/high loss values describe the material. Thickness and reference thickness provide a way to scale that treatment with the geometry represented by your game data.
 
 The node is a DSP processor, not a raycaster. It cannot know that a wall exists unless a Blueprint, component or world path calculation supplies the obstruction state. Left and Right inputs are processed with separate filter histories so differences in a stereo recording are not forcibly collapsed. The broad obstruction amount, however, is controlled by the same material inputs for both channels.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-material-transmission.png -->
 
 Try a metal door between the player and a nearby machine. The unobstructed version should contain clear clicks and bright mechanical texture. When the door closes, a filtered version might retain some low rumble but lose much of the sharp top end. A small amount of leakage can preserve an audible sense that the machine is still present, especially if you have deliberately designed a thin or imperfect barrier.
 
 This sounds more convincing than a volume-only change because the tonal balance communicates the idea of an intervening object. It can also communicate the quality of the material: a lighter partition and a heavy sealed wall should not have identical transmitted spectra.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Toggle `Obstructed` while changing `Leakage (%)` and `Smoothing (ms)`. Only afte
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-material-transmission.png -->
-
-**After the basic setup:** Start with a simple stereo Wave Player and connect its two channels to `In Left` and `In Right`. Expose `Obstructed` as a Boolean or feed it from your gameplay trace. Set modest `Low Loss (dB)` and larger `High Loss (dB)` values, then switch the state while the source loops. Add thickness scaling and leakage only after you can hear the basic blocked/unblocked distinction.
 
 If the result is too abrupt when a door opens or closes, increase `Smoothing (ms)` until the change is audible but not clicky. Keep the final Source output stereo when preserving the recording's width is important; downmix only as part of an intentional spatialization strategy.
 

@@ -1,28 +1,26 @@
 ---
-label: "AP: Atmosphere Absorption"
-icon: file
+label: "Atmosphere Absorption"
 order: 82
 ---
 
 # AP: Atmosphere Absorption
 
-**AudioPhysx / Propagation** · Unreal Engine 5.8.4 development source
 
 Make distant audio gradually lose some of its high-frequency definition as it travels through air.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-atmosphere-absorption.png -->
 
-## Understanding the behaviour
-
+## How it works
 Air transmission can change the character of a sound even when no wall or other obstacle exists between source and listener. Atmosphere Absorption uses travelled distance together with temperature, humidity and pressure to estimate frequency-dependent losses. The audible goal is a controlled reduction in brightness as the path grows longer, rather than simply moving the volume slider down.
 
 The stereo version accepts `In Left` and `In Right` and produces `Out Left` and `Out Right`. Each channel is processed using its own audio history while the environmental controls remain shared. That means stereo ambience or an authored wide sound can retain its left/right differences through the frequency shaping.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-atmosphere-absorption.png -->
 
 Try a short crisp impact or a mechanical sound with noticeable high-frequency content. Compare a near distance with a much larger one, leaving the Wave Asset unchanged. At a longer path, you should expect the very bright content to be less pronounced. You can then adjust the atmospheric conditions and hear how the approximate absorption model responds.
 
 In a game, this effect can complement distance-recording choices. A distant weapon tail is not just a close gunshot made quieter, so use appropriate source material as well as DSP when the perspective change matters.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Audition the same audio at different distances. Listen mainly to the changing br
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-atmosphere-absorption.png -->
-
-**After the basic setup:** Connect stereo audio to the two input buffers and provide `Distance (cm)` from gameplay or the AudioPhysx world system. Use the environment values you intend for the scene, beginning with standard conditions rather than extreme laboratory inputs. Feed the two outputs to a stereo Source or a later stereo processor. The node is an audio processor and does not produce a completion trigger on its own.
 
 Audition the source first without absorption, then with a moderate distance and eventually a very long distance. If the result becomes unnaturally muffled early, inspect whether Unreal's own air-absorption attenuation is also enabled.
 

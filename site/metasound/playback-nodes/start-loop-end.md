@@ -1,28 +1,26 @@
 ---
-label: "AP: Start Loop End Player"
-icon: file
+label: "Start Loop End Player"
 order: 95
 ---
 
 # AP: Start Loop End Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
 
 One sound can have a meaningful start, a repeating body, and a release that only plays when the action ends.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-start-loop-end.png -->
 
-## Understanding the behaviour
-
+## How it works
 Start Loop End is built around the lifecycle of a sustained action. Its three Wave Asset Arrays provide possible *start*, *middle*, and *end* recordings. A start trigger first plays an introductory variation when one is available, then enters the middle phase. When `Stop Firing` arrives, the node stops scheduling new middle events and transitions into a final recording. This separation is essential for weapons, continuous tools and machines that should not abruptly stop when a button is released.
 
 The **RPM** input changes how the middle phase behaves. With `RPM = 0`, the next middle recording starts after the last one has finished—the older sequential mode. With positive RPM, new middle recordings are scheduled according to rounds per minute, even if older middle recordings are still audible. The current code uses a bounded pool of twelve middle voices for overlap. Both channels of each chosen recording are mixed to `Out Left` and `Out Right`.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-start-loop-end.png -->
 
 For automatic gunfire, try a brief attack recording, several main shot variations, and one or more release recordings. At 600 RPM, the intended interval between middle-shot starts is 100 milliseconds. A recording that lasts 250 milliseconds can therefore overlap subsequent shots. That is fundamentally different from cutting each clip to 100 milliseconds or speeding it up to fit the firing cadence.
 
 The same system can also describe a held industrial tool. Set RPM to zero for a completion-based repeating middle, and use an authentic winding-down recording when the player releases the control.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Connect `Out Left` and `Out Right` to the stereo Source. Use `On Finished` for t
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-start-loop-end.png -->
-
-**After the basic setup:** Add the node to a stereo Source, provide `Start Waves`, `Loop Waves` and `End Waves`, and connect the weapon's pressed event to `Start Firing`. Connect the release event to `Stop Firing`; sending only the start event leaves the player in its sustained state. Connect the left and right outputs to the stereo Source, or downmix deliberately for a mono spatialized Source. Begin with 600 RPM and test how recorded clip duration changes the overlap.
 
 Toggle `Immediate Release` while holding and releasing the action. With it enabled, currently active waves fade quickly and the end begins promptly. With it disabled, active recordings finish before the ending starts. `On Finished` is intended to signal completion of the released sequence, not to fire after each middle shot.
 

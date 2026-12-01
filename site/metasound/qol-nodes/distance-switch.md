@@ -1,28 +1,26 @@
 ---
-label: "AP: Distance Switch (Dynamic)"
-icon: file
+label: "Distance Switch (Dynamic)"
 order: 78
 ---
 
 # AP: Distance Switch (Dynamic)
 
-**AudioPhysx / QoL** · Unreal Engine 5.8.4 development source
 
 Choose which gameplay-audio branch should react to an event based on the current source-to-listener distance.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-distance-switch.png -->
 
-## Understanding the behaviour
-
+## How it works
 Dynamic Distance Switch examines `Distance (cm)` when `Play` arrives and routes that trigger through one of several expandable distance ranges. It can also provide a gain value for the selected branch. Crucially, this node does **not** decode audio or mix stereo channels. The branches can point to any appropriate playback nodes, including the new stereo Wave Players, so the switch's output remains an event rather than a sound stream.
 
 Dynamic groups let a graph designer add the needed ranges without having a fixed palette of near, medium and far pins in every project. The range boundaries and global maximum distance determine which route is selected or whether the request is out of range.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-distance-switch.png -->
 
 Imagine an explosion with three entirely different MetaSound chains: a close chain that includes mechanical debris, a midrange chain with more room reflections, and a distant chain with long air absorption. Distance Switch can trigger the correct chain at the moment of the explosion while leaving each chain free to use its own DSP and stereo mixing.
 
 That is a different design choice from Distance Wave Player, which selects recordings and plays them within one integrated node. Use the switch when the entire graph branch, not just the Wave Asset, should change.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Trigger the switch with `Play` at different distances. Observe `Selected Index` 
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-distance-switch.png -->
-
-**After the basic setup:** Configure the desired number of distance ranges and set their `Start Distance (cm)` values in ascending order. Supply the current source-listener distance, then connect the appropriate range `Play` output to each branch's starting trigger. If using the range `Gain` output, explicitly wire it into a compatible gain control; it does nothing acoustically unless the downstream signal chain consumes it.
 
 Trigger at known distances and monitor `Selected Index`. The node provides `Out of Range` and `Invalid Ranges` diagnostic triggers, which help distinguish an intentionally unselected event from a malformed distance configuration.
 

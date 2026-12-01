@@ -1,28 +1,26 @@
 ---
-label: "AP: Random Sequence Wave Player"
-icon: file
+label: "Random Sequence Wave Player"
 order: 97
 ---
 
 # AP: Random Sequence Wave Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
 
 A predictable beginning, middle and end—but with fresh recording choices inside every stage.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-random-sequence-wave-player.png -->
 
-## Understanding the behaviour
-
+## How it works
 Random Sequence combines two ideas: ordered playback and random variation. Each expandable step receives a **Wave Asset Array**, not one Wave Asset. When the player reaches a step, it selects a playable member of that array, plays it to completion, and then advances to the next step. The number of stages and the recordings inside each stage are two separate design decisions.
 
 This lets you build recognizably structured events without every repetition sounding identical. Because the outputs are now `Out Left` and `Out Right`, both the chosen recording and the change from one stage to another can retain genuine stereo content. The selection is made when a stage begins; it is not a continuous shuffle of a playing recording.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-random-sequence-wave-player.png -->
 
 Consider opening a sci-fi container. You always want an authorization beep, a motor action and a seal release, but you recorded several different beeps, motor passes and sealing noises. Three ordered arrays give you the same functional sequence every time while avoiding the exact same combination of sounds on every interaction.
 
 This works particularly well for repeated gameplay interactions where the timing depends on the actual recordings. You do not need to enter the motor duration anywhere in the graph: the next phase follows playback completion.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Trigger the complete sequence repeatedly. Each step should play one selected tak
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-random-sequence-wave-player.png -->
-
-**After the basic setup:** Add the player to a stereo MetaSound Source. Expand the sequence-step group to three steps and give each `Waves` input an array appropriate to that stage. Connect the starting trigger to `Play` and the stereo channels to the Source output. Keep `Loop Sequence` disabled for a one-shot action, then check that `On Finished` occurs after the last chosen clip completes.
 
 For a useful test, create arrays with distinct recordings of different lengths. Trigger the action several times and check that it always visits all available stages in the intended order. Empty or unplayable step entries are handled by the player's fallback/skip logic, so missing content can shorten the audible result.
 

@@ -1,28 +1,26 @@
 ---
-label: "AP: Layered Wave Player"
-icon: file
+label: "Layered Wave Player"
 order: 96
 ---
 
 # AP: Layered Wave Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
 
 Combine several recordings into a single composite sound while controlling the level, pitch and onset of each layer.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-layered-wave-player.png -->
 
-## Understanding the behaviour
-
+## How it works
 Many complex game sounds are deliberately built from layers: a sharp transient that establishes the attack, a low-frequency body that provides weight, and a mechanical or environmental texture that identifies the object. Layered Wave Player starts those recordings as one stack and mixes them into stereo output. Each layer has its own recording, optional gain, optional pitch offset and optional start delay.
 
 The controls use aligned arrays: the value at index 2 in `Layer Gains (dB)` belongs to the Wave Asset at index 2 in `Layer Waves`. Missing optional array values default to the documented neutral values. Separate left/right audio buffers mean layered stereo recordings remain stereo rather than being mixed into a single common channel.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-layered-wave-player.png -->
 
 Think of an energy weapon: a short bright crack, a low synthesized pulse and a delayed resonance tail. Rather than pre-rendering every possible combination, you can author three independent recordings and control their balance in the MetaSound. The third layer may begin a few milliseconds later to make the source feel heavier without pretending that every recorded element started at the exact same instant.
 
 The same approach is useful for mechanical impacts, doors, or cinematic effects, although it should not be applied to every tiny event simply because layering is available.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Audition the combined effect and adjust gain/delay until the layers form one coh
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-layered-wave-player.png -->
-
-**After the basic setup:** Populate `Layer Waves` in a clear order and, if needed, add matching entries to `Layer Gains (dB)`, `Layer Pitch (st)` and `Layer Delays (ms)`. The current implementation allows up to eight configured layers. Trigger `Play` once and connect `Out Left` / `Out Right` to the Source. Start with zero gain offsets and zero delays so you can hear the natural edit points, then adjust one layer at a time.
 
 The node treats one stack as a coordinated event. If it cannot reserve sufficient voices for an eligible stack, it can reject the request rather than partially starting only some layers. `Active Layers` helps diagnose how much of the voice budget is currently occupied.
 

@@ -1,28 +1,26 @@
 ---
-label: "AP: Surface Wave Player"
-icon: file
+label: "Surface Wave Player"
 order: 92
 ---
 
 # AP: Surface Wave Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
 
 Use Unreal physical surface types to select footstep, impact or interaction variations through one MetaSound player.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-surface-wave-player.png -->
 
-## Understanding the behaviour
-
+## How it works
 Surface Wave Player uses the integer value of `EPhysicalSurface` supplied through `Hit Surface Type`. Configured AudioPhysx routes determine which surface-specific Wave Asset Array should be used, with `Default Waves` available for unmatched values. This is especially useful when the game already classifies surfaces into a manageable set such as grass, concrete, gravel and metal.
 
 The surface-specific pins are generated from configuration, rather than being identical in every possible project. That reduces pointless pins when only a few surfaces are used, but it creates an authoring responsibility: if route configuration changes, inspect the saved MetaSound graph to ensure its dynamic input layout still matches the intended assets.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-surface-wave-player.png -->
 
 In a footstep system, the animation usually defines the exact timing of the step and the gameplay trace identifies the ground material. Surface Wave Player uses that supplied value to choose a recording pool. It does **not** perform the character's foot trace or decide how often footsteps should occur.
 
 With stereo output, a designer can preserve deliberately stereo footstep recordings through the graph. For a single, precisely positioned footstep in the world, downmixing to mono just before the Source output may still be the better spatial choice.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Test two configured surface types and an unmatched type. After changing the proj
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-surface-wave-player.png -->
-
-**After the basic setup:** First configure the enabled Surface Audio routes in AudioPhysx project settings and restart the Editor when required. Create a Source and add the player, then assign the arrays to the generated surface pins. Fill `Default Waves` with a safe fallback, supply the hit surface's integer value to `Hit Surface Type`, and connect `Play` and both audio outputs.
 
 Test three cases separately: one surface with an exact route, another configured route, and an intentionally unmapped surface. You should be able to tell which pool is selected without changing the gameplay event timing.
 

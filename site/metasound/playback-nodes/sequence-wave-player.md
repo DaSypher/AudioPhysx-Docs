@@ -1,28 +1,26 @@
 ---
-label: "AP: Sequence Wave Player"
-icon: file
+label: "Sequence Wave Player"
 order: 98
 ---
 
 # AP: Sequence Wave Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
 
 Play several recordings one after another, using the recordings themselves to determine when each step should advance.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-sequence-wave-player.png -->
 
-## Understanding the behaviour
-
+## How it works
 The Sequence Wave Player is a completion-driven sound arranger. It exposes an expandable set of individual `Wave` inputs, and the node works through them in their authored order. When one playable recording finishes, the next begins. This is fundamentally different from adding a trigger delay of a fixed number of milliseconds: changing a recording's duration does not require you to maintain a parallel list of manual delays.
 
 The source now supplies two audio outputs. If your click, motor and release recordings were authored in stereo, their left/right differences remain available across the entire sequence. A fixed sequence is not a multi-layer mixer; the intention is that one ordered element follows another.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-sequence-wave-player.png -->
 
 A useful example is a mechanical lock: a short button press, the mechanical motor opening the mechanism, then a final latch sound. The game only issues one start event. The player takes care of the boundaries between the elements, making it easier to replace a middle recording without breaking the timing of the last.
 
 This is also a good beginner node because it demonstrates the distinction between a trigger and an audio buffer. `Play` begins the operation, while `Out Left` and `Out Right` carry continuous audio until the sequence ends.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Audition once, then replace the middle recording with a longer clip. The third r
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-sequence-wave-player.png -->
-
-**After the basic setup:** In a stereo MetaSound Source, add the node and expand the sequence group to reveal the number of Wave Asset slots you need. Assign each recording in the order you want it played, then connect the Source's `On Play` to `Play`. Connect the two stereo outputs to the respective Source channels. With `Loop Sequence` disabled, connect `On Finished` to the Source completion pin when no other processor needs to play a tail.
 
 Audition with a deliberately longer recording in the middle and verify that the third sound begins after it, not at a fixed elapsed time. `Play` again restarts the sequence; `Stop` explicitly cancels playback without claiming natural completion.
 

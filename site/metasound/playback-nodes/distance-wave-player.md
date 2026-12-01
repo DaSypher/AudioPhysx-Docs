@@ -1,28 +1,26 @@
 ---
-label: "AP: Distance Wave Player"
-icon: file
+label: "Distance Wave Player"
 order: 94
 ---
 
 # AP: Distance Wave Player
 
-**AudioPhysx / Playback** · Unreal Engine 5.8.4 development source
 
 Choose a different recorded perspective at different distances, rather than relying on volume attenuation alone.
 
-<!-- IMAGE SLOT: site/static/images/nodes/node-distance-wave-player.png -->
 
-## Understanding the behaviour
-
+## How it works
 A gunshot ten metres away often needs different recorded content from one heard several hundred metres away. Distance Wave Player evaluates `Distance (cm)` when `Play` arrives and uses the configured distance range to select a recording. Each expandable range has a start distance, a Wave Asset Array, and a volume setting. This lets the same gameplay event choose a near, medium or far recording without building a separate switch network for each sound.
 
 The decision is made when playback starts. The player is not designed to continuously crossfade a recording that has already begun as the listener crosses a range boundary. Once accepted, the selected sound plays with its latched range gain and retains two audio output channels.
+
+<!-- IMAGE SLOT: site/static/images/nodes/node-distance-wave-player.png -->
 
 A useful application is a rifle report with separate close mechanical detail and distant tails. At short range, you may emphasize the muzzle report; farther away, you may want the environmental tail and less close-microphone detail. The node selects the appropriate authored material when the sound fires, while Unreal attenuation can continue to manage overall distance level and source spatialization.
 
 For a repeatable test, move the listener between two fixed distances and trigger the sound at each location. You should hear a different recording pool, not just a quieter version of the same one.
 
-## Build the sound — step by step
+## Build it in MetaSound
 
 The setup below is deliberately small so you can hear what this node contributes before adding more systems. Create the sound in a fresh test MetaSound first, then copy the working graph into your game.
 
@@ -43,8 +41,6 @@ Set a close distance and trigger the sound, then try a far distance and trigger 
 >>>
 
 <!-- IMAGE SLOT: site/static/images/graphs/setup-distance-wave-player.png -->
-
-**After the basic setup:** Configure the dynamic distance ranges in ascending order of `Start Distance (cm)`, then assign one or more recordings to each `Waves` array. Supply the listener-source separation to `Distance (cm)` and connect `Play` and the two stereo outputs. Set `Max Distance (cm)` deliberately; it is a hard cutoff evaluated when a new sound is requested, not an automatic fade applied to all currently playing voices.
 
 Use `No Immediate Repeat` when several takes exist in a range. Trigger the player in a test level with a known numerical distance before integrating any automatic listener-distance calculation.
 
