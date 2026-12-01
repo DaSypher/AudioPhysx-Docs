@@ -101,4 +101,16 @@
   :is(main, article, .docs-content, .content) h1 { font-size: 1.65rem !important; }
   :is(main, article, .docs-content, .content) h2 { font-size: 1.14rem !important; }
 }
+
+/* Consistent AudioPhysx page backgrounds across routes.
+   Before this patch, no page background was explicitly set here. */
+html { --ap-page-bg: #fcfcfd; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not([data-theme="light"]):not([data-color-scheme="light"]) { --ap-page-bg: #15171b; }
+}
+html:is(.dark, [data-theme="dark"], [data-color-scheme="dark"], [data-color-mode="dark"]) { --ap-page-bg: #15171b; }
+html:is(.light, [data-theme="light"], [data-color-scheme="light"], [data-color-mode="light"]) { --ap-page-bg: #fcfcfd; }
+html, body { background-color: var(--ap-page-bg) !important; }
+body main, body article, body .docs-content, body .content { background-color: var(--ap-page-bg) !important; }
+/* Keep navigation chrome subtle rather than forcing every UI control to one color. */
 </style>
